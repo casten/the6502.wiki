@@ -90,7 +90,8 @@ Finally, we’ll hook the 5V pin of the Arduino to the power bus of the bread bo
 We have the Arduino Mega to help us work with the 6502.  The 65C02 allows a very slow clock which allows us to use the Arduino to send clock pulses.
 For the course we'll use a custom webpage that will communicate with the Arduino.  Let's get the Arduino running and communicating sending clock pulses to the 6502 CPU.
 
-Setup the Arduino software as Follows:
+## Setup the Arduino software as Follows:
+
 1. Download and install [Arduino Studio from here](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/).
 2. Connect your Arduino Mega to your computer.
 3. Check that you can see the Arduino Mega show up in the Board Selection chooser as seen below.
@@ -98,23 +99,24 @@ Setup the Arduino software as Follows:
 4. Create a new project and paste in the code from here: [https://the6502.com/web_debugger.ino](https://the6502.com/web_debugger.ino)
 5. Upload that to the Arduino Mega.
 
-Run the Web Debugger
-1. Go to [https://the6502.com/web_debugger.html](https://the6502.com/web_debugger.html) and click "Connect Serial"
+## Run the Web Debugger
+1.  Go to [https://the6502.com/web_debugger.html](https://the6502.com/web_debugger.html) and click "Connect Serial"
+
 <img width="219" height="104" alt="image" src="https://github.com/user-attachments/assets/af70f23f-3636-4432-86ee-83e2c5bbbbf1" />
+
 2.  Connect to your device.
 3.  Click the "Start Clock" button.
 
 The CPU should now be running!
 
-# Is That It???
+## Is That It???
 
 So we think it is running… but is it?  Is it doing anything?
 
 # A Quick Sanity Test
 
 We can do something simple to see if anything is happening at all.
-
-We can hook up some LEDs up to the address line.  When the CPU starts running it will start doing things there as part of a start up sequence.
+Let's hook up some LEDs up to the address line.  When the CPU starts running it will start doing things there as part of a start up sequence.
 
 Let’s hook up 5 LEDs to the lowest bits of the address lines.
 
@@ -131,7 +133,7 @@ It should look something like this:
 
 <img width="619" height="569" alt="95736f9d-a86a-476a-a322-fbe5dfab27ef" src="https://github.com/user-attachments/assets/19fc542e-5c77-41f2-b476-45053ac8391a" />
 
-Set the clock to 1Hz.  Turn on the power.
+Connect the web debugger and start the clock.
 If everything is wired correctly, the lights should change around at each clock pulse.  If not, review your wiring!
 
 # Optional Quiz & Further Research
