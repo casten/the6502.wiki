@@ -130,11 +130,11 @@ We’ve done a lot of wiring and connecting of components.  But we’ve not real
 This workshop is designed with a “paved road” setup so that you can disregard some of the details, especially with regards to the analog parts.  Questions:
 
 1. Why do LEDs have an anode and cathode?  
-  1. What happens if you connect it backwards?
+   1. What happens if you connect it backwards?
 1. Why did we use resistors with the LEDs?
-  1. What might happen without it?
+   1. What might happen without it?
 1. Why did we use a resistor with the power switch and VCC?
-  1. What might happen without it? 
+   1. What might happen without it? 
 
 # What’s Next?
 
