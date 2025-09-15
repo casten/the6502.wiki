@@ -79,7 +79,7 @@ To run, a computer is given a clock signal.  Lets it coordinate its activities w
 
 Luckily, the WDC 65C02 is a special static version that can use a very long clock cycle.  This will allow us to run the clock very slowly or even step it a cycle at a time.
 
-We’ll control the clock with a Arduino Mega microcontroller This is a cost and time effective solution that will give us precise control of the clock.  It will also let us spy in on the values of the 6502’s pins.  We’ll cover more of that below.  Let’s connect it to the PHI2 (Clock Pin) of Arduino Mega.
+We’ll control the clock with a Arduino Mega microcontroller. This is a cost and time effective solution that will give us precise control of the clock.  The Mega will also let us spy in on the values of the 6502’s pins.  We’ll cover more of that below.  Let’s connect it to the PHI2 (Clock Pin) of the 6502 to pin 31 of the Arduino Mega.
 
 Finally, we’ll hook the 5V pin of the Arduino to the power bus of the bread board.  The same with the ground of the Arduino.  Lastly, we plug the Arduino into a power source either with USB or a power cable into the barrel plug. 
 
@@ -87,13 +87,26 @@ Finally, we’ll hook the 5V pin of the Arduino to the power bus of the bread bo
 
 # A Quick Diversion to Debuggerland
 
-YBD
+We have the Arduino Mega to help us work with the 6502.  The 65C02 allows a very slow clock which allows us to use the Arduino to send clock pulses.
+For the course we'll use a custom webpage that will communicate with the Arduino.  Let's get the Arduino running and communicating sending clock pulses to the 6502 CPU.
 
-# Is That It?
+Setup the Arduino software as Follows:
+1. Download and install [Arduino Studio from here](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/).
+2. Connect your Arduino Mega to your computer.
+3. Check that you can see the Arduino Mega show up in the Board Selection chooser as seen below.
+<img width="367" height="187" alt="image" src="https://github.com/user-attachments/assets/1d393c08-7407-4b73-9e51-d83deafdd98c" />
+4. Create a new project and paste in the code from here: [https://the6502.com/web_debugger.ino](https://the6502.com/web_debugger.ino)
+5. Upload that to the Arduino Mega.
 
-That should be enough to get the 6502 CPU running.  To fire it up, we’ll do the following:
+Run the Web Debugger
+1. Go to [https://the6502.com/web_debugger.html](https://the6502.com/web_debugger.html) and click "Connect Serial"
+<img width="219" height="104" alt="image" src="https://github.com/user-attachments/assets/af70f23f-3636-4432-86ee-83e2c5bbbbf1" />
+2.  Connect to your device.
+3.  Click the "Start Clock" button.
 
-* Plug in the Arduino
+The CPU should now be running!
+
+# Is That It???
 
 So we think it is running… but is it?  Is it doing anything?
 
