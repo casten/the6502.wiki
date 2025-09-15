@@ -3,7 +3,7 @@
 * [[Software Requirements]]
 ## [[Background: What the What?]]
 ## [[Part 1: Wiring, Prototyping and Breadboarding]]
-* [[Exercise 1 - Solution]]
+* [[Exercise 1 Solution]]
 ## [[Part 2: The CPU]]
 ## [[Part 3: Intro to Debugging]]
 ## [[Part 4: What's Happening]]
