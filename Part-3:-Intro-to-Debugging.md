@@ -27,8 +27,10 @@ The Elegoo Mega 2560
 
 We'll hook up the following lines....
 
+<img  alt="image" src="https://github.com/user-attachments/assets/15b31254-abf3-4401-b8df-6973a57edd01" />
 
-* Ground & Power Lines
+
+### Ground & Power Lines
   * Connect this pin to the ground and power lines of the 6502 breadboard.
   * The Arduino can actually power the 6502 system.
   * VDD (+5v) 
@@ -38,31 +40,38 @@ We'll hook up the following lines....
      * 6502 -> pin 21 (Also already hooked up to a ground rail on the board, so use that)
      * Arduino -> There are a few GND pins.  There is one near the barrel plug jack shown towards the bottom of the diagrams.
 
-* Clock Line
-  * Connect this line to the PHI2 pin of the 6502.  This will provide the 6502 a clock signal.
+### Read/Write Line (RWB) 
+RWB indicates if the data lines are being read from or written to.  High=read, Low=write
+* 6502 -> pin 34
+* Arduino -> pin 23
+
+### Clock Line 
+We've already connected it, but as a reminder...
+Connect this line to the PHI2 pin of the 6502.  This will provide the 6502 a clock signal.
     * 6502 -> pin 37
     * Arduino -> pin 31
 
 
-* Address Lines
-  These are the lines that are used by the computer to make requests to specific addresses outside of the CPU.
+### Address Lines
+These are the lines that are used by the computer to make requests to specific addresses outside of the CPU.
   * 6502 -> These start on the bottom and wrap around up to the top.
     * A0-A11, pins 9-20
     * A12-A15, pins 22-25
+
 | ❗ Note that pin 21 is a ground pin.  Be sure to skip that one when hooking up the address pins! |
+|:----|
+
   * Arduino -> pins 52-22 
+
 | ❗ Note that these pins decrement by two along the inside row.  You'll fill most of the inside edge of the headers except for the initial GND and final  5V spots.
+|:-----|
 
 
-The top pin is hooked up to the RWB (34) pin of the 6502.  This indicates of the data lines are being read from or written to.
+### Data Bus Lines
+These 8 lines communicate the data to systems outside the chip.
+* 6502 -> D0-F7: pins 33 to 26
+* Arduino -> pins 53 to 39
 
-The next 2x4 pins connect to the Data bus pins, D0-D7 (33-26) so we can watch those.
-
-The final 2x8 pins are for the Address lines, A0-A15 (9-20, 22-25).
-
- 
-
-2560, meet 6502!
-Let’s hook up those lines between the 6502 and the Arduino as described above.
-
-After we do so, we can run the clock and… well… what then?
+## And then???
+After we do so, we can run the clock and… well… what then?  
+We'll learn how to see what is going on in detail next lesson.
