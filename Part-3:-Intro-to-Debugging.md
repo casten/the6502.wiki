@@ -25,7 +25,7 @@ Ben Eater made an [extremely cool clock module](https://eater.net/6502) and kit 
 # The Arduino Mega 2560
 This is an example of an Arduino Mega 2560 Clone, an Elegoo Mega 2560.
 
-<img width="1280" height="720" alt="9adeb434-5ed1-4df3-8521-f3ae57bcf8b5" src="https://github.com/user-attachments/assets/574cadab-fa2e-42dd-952e-39ba8771dae7" />
+<img width="600"  alt="9adeb434-5ed1-4df3-8521-f3ae57bcf8b5" src="https://github.com/user-attachments/assets/574cadab-fa2e-42dd-952e-39ba8771dae7" />
 
 The Elegoo Mega 2560
 
