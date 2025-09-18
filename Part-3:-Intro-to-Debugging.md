@@ -11,6 +11,7 @@ For this project, we are using the an Arduino Mega 2560 compatible development b
 
 ### Funny Side Note
 
+[!TIP]
 The Arduino we are using to debug the 6502 is in many ways much more advanced and powerful.  The original 6502 ran at 1Mhz (1 million clock cycles per second).  The 65C02 we are using here can run at 14Mhz.  The Arduino Mega 2560 uses an ATmega2560 which runs at 16Mhz.  But the simpler 6502 is a bit easier to study as it is a much simpler processor.
 
  
