@@ -67,7 +67,7 @@ But there are many types of memory through history:
 
 We’ll implement our own ROM using nothing but resistors, the breadboard and the data bus.
 
-A Single Byte ROM Memory
+# A Single Byte ROM Memory
 We’re going to use either 1KΩ resistors to tie the bus bits either high or low.  If we tie them low, we’ll be encoding a 0, and high is a 1.  The byte value we want to encode is the value 0xEA.
 
 0XEA is the value of 234 in decimal.  However, to encode it as 8 bits to be read on the data bus, we need the binary representation.  This is 11101010.  The ones go to +5v and zeros to Ground.
@@ -83,19 +83,19 @@ To call this a ROM is a real stretch.  It’s only one byte of data, it can neve
 Nevertheless, we’ll fire up the debugger and hopefully we see something like:
 
 
-Enabling clock
-1110101011110010   11101010   eaf2 r ea
-1110101011110010   11101010   eaf2 r ea
-1110101011110011   11101010   eaf3 r ea
-1110101011110011   11101010   eaf3 r ea
-1110101011110100   11101010   eaf4 r ea
-1110101011110100   11101010   eaf4 r ea
-1110101011110101   11101010   eaf5 r ea
-1110101011110101   11101010   eaf5 r ea
-1110101011110110   11101010   eaf6 r ea
-1110101011110110   11101010   eaf6 r ea
-1110101011110111   11101010   eaf7 r ea
- We can see the data on the bus reads as ‘ea’, our hand coded value.
+    1110101011110010   11101010   eaf2 r ea
+    1110101011110010   11101010   eaf2 r ea
+    1110101011110011   11101010   eaf3 r ea
+    1110101011110011   11101010   eaf3 r ea
+    1110101011110100   11101010   eaf4 r ea
+    1110101011110100   11101010   eaf4 r ea
+    1110101011110101   11101010   eaf5 r ea
+    1110101011110101   11101010   eaf5 r ea
+    1110101011110110   11101010   eaf6 r ea
+    1110101011110110   11101010   eaf6 r ea
+    1110101011110111   11101010   eaf7 r ea
+ 
+We can see the data on the bus reads as ‘ea’, our hand coded value.
 
 If you are not seeing ‘ea’, you can use the bit values to see if the pattern looks similar and then you can check your wiring.  If you’ve got the wires reversed, you may be the value ‘57’ and ‘01010111’.
 
@@ -103,7 +103,7 @@ If you let it run for a bit, you’ll see the data remains “ea” as expected,
 
 Let’s reset the 6502, take a look at the 65C02 data sheet, and see what is going on.
 
-From the Very Start
+# From the Very Start
 If we look at page 10 of the w65c02s data sheet, we can see the section 3.11 - Reset (RESB).
 
 It says if we hold the RESB line low for two clock cycles, the processor will reset.  The reset sequence is:
@@ -116,34 +116,31 @@ The data at 0xfffc (low byte) and 0xfffd (high byte) are used to load the and st
 
 
 
-Enabling clock
-1110101011101011   11101010   eaeb r ea
-1110101011101011   11101010   eaeb r ea
-1111111111111111   11101010   ffff r ea
-1110101011101100   11101010   eaec r ea
-0000000111111010   11101010   01fa r ea
-0000000111111001   11101010   01f9 r ea
-0000000111111000   11101010   01f8 r ea
-1111111111111100   11101010   fffc r ea
-1111111111111101   11101010   fffd r ea
-1110101011101010   11101010   eaea r ea
-1110101011101011   11101010   eaeb r ea
-1110101011101011   11101010   eaeb r ea
-1110101011101100   11101010   eaec r ea
-1110101011101100   11101010   eaec r ea
-1110101011101101   11101010   eaed r ea
-1110101011101101   11101010   eaed r ea
-Lines 2-8 are the 7 cycle reset.
+    1110101011101011   11101010   eaeb r ea
+    1110101011101011   11101010   eaeb r ea
+    1111111111111111   11101010   ffff r ea
+    1110101011101100   11101010   eaec r ea
+    0000000111111010   11101010   01fa r ea
+    0000000111111001   11101010   01f9 r ea
+    0000000111111000   11101010   01f8 r ea
+    1111111111111100   11101010   fffc r ea
+    1111111111111101   11101010   fffd r ea
+    1110101011101010   11101010   eaea r ea
+    1110101011101011   11101010   eaeb r ea
+    1110101011101011   11101010   eaeb r ea
+    1110101011101100   11101010   eaec r ea
+    1110101011101100   11101010   eaec r ea
+    1110101011101101   11101010   eaed r ea
+    1110101011101101   11101010   eaed r ea
 
-Line 9 is the CPU loading the low byte of the 16-bit address, which is ea.
-
-Line 10 is the high byte, also eq.
-
-Line 11 is requests data from 0xeaea, is… surprise.. 0xea again.
+* Lines 2-8 are the 7 cycle reset.
+* Line 9 is the CPU loading the low byte of the 16-bit address, which is ea.
+* Line 10 is the high byte, also eq.
+* Line 11 is requests data from 0xeaea, is… surprise.. 0xea again.
 
 So when the CPU tries to run a program, what does that mean?
 
-6502 Programs, Opcodes, etc.
+# 6502 Programs, Opcodes, etc.
 A program is a set of instructions and data for a computer to run.
 
 These instructions are comprised of Operation Codes (opcodes) and operands.  The opcode says what to do and the operand says what or where the operation needs to be done.
@@ -154,12 +151,10 @@ The opcode is always one byte.  Since a byte can only have 256 values, there can
 
 The computer sees this and just does nothing.  It seems like a pretty useless instruction, but may be used for:  
 
-testing: Like we just used it for!
-
-timing: Since it always does the same thing, you can use it to wait a determined about of time or cycles.
-
-alignment:  Sometimes in a program we need to make things be aligned in specific ways.  This can let us fill in space with something that is obviously not used for anything else.  This can be useful for documentation and debugging in this case as well.
+* testing: Like we just used it for!
+* timing: Since it always does the same thing, you can use it to wait a determined about of time or cycles.
+* alignment:  Sometimes in a program we need to make things be aligned in specific ways.  This can let us fill in space with something that is obviously not used for anything else.  This can be useful for documentation and debugging in this case as well.
 
 Another interesting thing we notice is that it reads from address 0xeaea on line 11 of our output, the address moves forward to 0xeaeb, but nothing happens next.  And then again this happens again for following lines: 14-15, 16-17.  It seems stuck for 2 cycles.  It turns out that in the table 5-2, the lowercase ‘i' in there indicated the NOP uses an addressing mode named “implied”.  If we look in table 4-1: Addressing Mode Table, row 8 shows 'implied’ takes two cycles for the W65C02S.  That explains why it just seems to not do anything for an extra instruction.
 
-We have hardcoded an extremely simple program.  But as you can see, it really doesn’t do much.  IN order to have it do something useful, we’ll need to give a series of instructions and data.  But doing that one bit at a time with resistors would be, at best, extremely tedious.  In the next lesson, we’ll hook up and then use a 26C256 EPROM to read a program from.  We’ll write a program, write to the EPROM, and then hook it up to the 6502 to read the program from.
+We have hardcoded an extremely simple program.  But as you can see, it really doesn’t do much.  In order to have it do something useful, we’ll need to give a series of instructions and data.  But doing that one bit at a time with resistors would be, at best, extremely tedious.  In the next lesson, we’ll hook up and then use a 26C256 EPROM to read a program from.  We’ll write a program, write to the EPROM, and then hook it up to the 6502 to read the program from.
