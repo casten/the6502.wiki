@@ -23,10 +23,20 @@ This is an example of an Arduino Mega 2560 Clone, an Elegoo Mega 2560.
 
 <img width="600"  alt="image" src="https://github.com/user-attachments/assets/b9873704-509b-496f-9376-441101561c7d" />
 
+The Mega 2560 has 54 Digital I/O pins.  This gives us enough connections to check the binary values of the 16 address, 8 data and manage a couple other lines.
 
-We'll hook up the following lines....
+
+# Wiring
+We'll hook up the lines as follows....
 
 <img width="945" height="709" alt="image" src="https://github.com/user-attachments/assets/33bc1424-58e6-4db7-a34c-dabbc956775c" />
+
+Here is a refresher on the 6502 pins rotated to match the orinetation:
+
+<img width="337" height="280" alt="image" src="https://github.com/user-attachments/assets/33ac5f11-3314-478e-bc00-aa4031a1c136" />
+
+
+## Line Details
 
 ### Ground & Power Lines
   * Connect this pin to the ground and power lines of the 6502 breadboard.
