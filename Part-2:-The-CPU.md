@@ -155,6 +155,6 @@ This workshop is designed with a “paved road” setup so that you can disregar
 
 Ok.  It is doing some weird blinking.  What does it mean?
 
-To answer that, we need to learn how to use the Arduino + Debugger Hat.
+To answer that, we need to learn how to use the Arduino to monitor more signals of the system.
 
 This will allow us to dig deeper and see what is actually going on.
