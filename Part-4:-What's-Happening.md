@@ -25,30 +25,28 @@ At this point, clicking the Step switch will run the clock for a cycle and you s
 
 
 
-BBBBBBBBBBBBBBBB   BBBBBBBB HHHH A HH
-      ^              ^       ^   ^  ^
-The address lines    |       |   |  |
-in binary            |       |   |  |
-              The data lines |   |  |
-              in binary      |   |  |
-                    The address  |  |
-                    in hex       |  |
-                         (r)ead or  |
-                         (W)rite    |
-                                The data in hex
+    BBBBBBBBBBBBBBBB   BBBBBBBB HHHH A HH
+          ^              ^       ^   ^  ^
+    The address lines    |       |   |  |
+    in binary            |       |   |  |
+                  The data lines |   |  |
+                  in binary      |   |  |
+                        The address  |  |
+                        in hex       |  |
+                             (r)ead or  |
+                             (W)rite    |
+                                    The data in hex
+
 some example data might look like
 
-
-
-0111111101011110   10101010   7f5e r aa
-1111111111111111   01010001   ffff r 51
+    0111111101011110   10101010   7f5e r aa
+    1111111111111111   01010001   ffff r 51
  
 
 In the example above, the computer is:
 
-reading from addresses 0x7f5e and reads the byte 0xaa 
-
-reading from addresses 0xffff and reads the byte 0x51
+*  reading from addresses 0x7f5e and reads the byte 0xaa 
+*  reading from addresses 0xffff and reads the byte 0x51
 
 But there is nothing on the data line to read from, so it is just reading random noise.
 
@@ -76,14 +74,13 @@ We’re going to use either 1KΩ resistors to tie the bus bits either high or lo
 
 The upper left of the 6502 shown below is pin 40. Data bus line D0 is pin 33, so is the eighth pin from the top left.  Ground up top, 5V is bottom.  We encode the least significant bits first, so from left to right we encode 0-top, 1-bottom, 0-top, 1-bottom, 0-top, and last three 1,1,1 bottoms.
 
-<img width="590" height="273" alt="0xEA Resistor ROM on the 8-bit Data Bus" src="https://github.com/user-attachments/assets/3e08359e-57ef-4213-820e-e54dedb69468" />
+<img width="600"  alt="0xEA Resistor ROM on the 8-bit Data Bus" src="https://github.com/user-attachments/assets/3e08359e-57ef-4213-820e-e54dedb69468" />
 
-<img width="1280" height="835" alt="Photo from the Other Direction" src="https://github.com/user-attachments/assets/31217e40-4a07-4bbd-b455-6aaed1242a4b" />
+<img width="600"  alt="Photo from the Other Direction" src="https://github.com/user-attachments/assets/31217e40-4a07-4bbd-b455-6aaed1242a4b" />
 
 To call this a ROM is a real stretch.  It’s only one byte of data, it can never change the value and programming is about as slow as it gets.  If I rush, I can encode 1 bit in 10 seconds.
 
 Nevertheless, we’ll fire up the debugger and hopefully we see something like:
-
 
 
 Enabling clock
