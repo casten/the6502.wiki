@@ -26,8 +26,7 @@ This is an example of an Arduino Mega 2560 Clone, an Elegoo Mega 2560.
 
 We'll hook up the following lines....
 
-<img  alt="image" src="https://github.com/user-attachments/assets/15b31254-abf3-4401-b8df-6973a57edd01" />
-
+<img width="945" height="709" alt="image" src="https://github.com/user-attachments/assets/33bc1424-58e6-4db7-a34c-dabbc956775c" />
 
 ### Ground & Power Lines
   * Connect this pin to the ground and power lines of the 6502 breadboard.
