@@ -56,8 +56,8 @@ RWB indicates if the data lines are being read from or written to.  High=read, L
 ### Clock Line 
 We've already connected it, but as a reminder...
 Connect this line to the PHI2 pin of the 6502.  This will provide the 6502 a clock signal.
-    * 6502 -> pin 37
-    * Arduino -> pin 31
+*  6502 -> pin 37
+*  Arduino -> pin 31
 
 
 ### Address Lines
