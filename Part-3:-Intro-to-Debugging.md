@@ -77,8 +77,8 @@ These are the lines that are used by the computer to make requests to specific a
 
 ### Data Bus Lines
 These 8 lines communicate the data to systems outside the chip.
-* 6502 -> D0-F7: pins 33 to 26
-* Arduino -> pins 53 to 39
+*  6502 -> D0-F7: pins 33 to 26
+*  Arduino -> pins 53 to 39
 
 ## And then???
 After we do so, we can run the clock and… well… what then?  
