@@ -31,7 +31,7 @@ We'll hook up the lines as follows....
 
 <img width="945" height="709" alt="image" src="https://github.com/user-attachments/assets/33bc1424-58e6-4db7-a34c-dabbc956775c" />
 
-Here is a refresher on the 6502 pins rotated to match the orinetation:
+Here is a refresher on the 6502 pins rotated to match the orientation:
 
 <img width="337" height="280" alt="image" src="https://github.com/user-attachments/assets/33ac5f11-3314-478e-bc00-aa4031a1c136" />
 
