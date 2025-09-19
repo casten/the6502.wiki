@@ -76,7 +76,14 @@ The upper left of the 6502 shown below is pin 40. Data bus line D0 is pin 33, so
 
 <img width="600"  alt="0xEA Resistor ROM on the 8-bit Data Bus" src="https://github.com/user-attachments/assets/3e08359e-57ef-4213-820e-e54dedb69468" />
 
+| 0xEA Resistor ROM on the 8-bit Data Bus |
+|---|
+
+<br>
 <img width="600"  alt="Photo from the Other Direction" src="https://github.com/user-attachments/assets/31217e40-4a07-4bbd-b455-6aaed1242a4b" />
+
+| Photo from the Other Direction |
+|---|
 
 To call this a ROM is a real stretch.  It’s only one byte of data, it can never change the value and programming is about as slow as it gets.  If I rush, I can encode 1 bit in 10 seconds.
 
