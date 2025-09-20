@@ -143,7 +143,7 @@ From the top:
 
 After we connect those lines, it should look something like:
 
-<img width="1227" height="881" alt="image" src="https://github.com/user-attachments/assets/2e8982aa-7650-4ef4-ad80-fa459ee81cae" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/2e8982aa-7650-4ef4-ad80-fa459ee81cae" />
 
 Next we’ll deal with A15 and the CE_ line.
 
@@ -153,11 +153,11 @@ Let’s put the 74HC00 the board and hook up the up the power and ground. Lookin
 Pin out for the 74HC00
 
 It should look like:
-<img width="834" height="881" alt="image" src="https://github.com/user-attachments/assets/b6d2ecc5-0bbc-404a-8681-ebc6dc44b270" />
+<img width="600"  alt="image" src="https://github.com/user-attachments/assets/b6d2ecc5-0bbc-404a-8681-ebc6dc44b270" />
 
 Now let’s hook up Address line A15 to the two inputs of one of the NANDs and then the output of that to CE on the 26C256 EEPROM.
 
-| <img width="1170" height="881" alt="image" src="https://github.com/user-attachments/assets/f9fef619-6e40-438d-95df-b8eda83d6bb1" /> |
+| <img width="600" alt="image" src="https://github.com/user-attachments/assets/f9fef619-6e40-438d-95df-b8eda83d6bb1" /> |
 |---|
 | 65C02 A15 to 74HC00 and then to the 26C256 CE_ |
 
