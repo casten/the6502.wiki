@@ -24,9 +24,11 @@ This will update the Arduino with that code.  After a few seconds, if you look i
 
 Next, open a browser at the following website: [https://the6502.com/web/webdebugger.html](https://the6502.com/web/webdebugger.html)
 You should see:
+
 <img width="666" height="255" alt="image" src="https://github.com/user-attachments/assets/931ce594-4932-485f-b6fd-c29a1cae889f" />
 
 Click the "Connect Serial" button.  You should see a connection dialog that allows you to select and connection to the Arduino board:
+
 <img width="669" height="522" alt="image" src="https://github.com/user-attachments/assets/e4934e33-2d71-4f1f-9bd5-aad1321889a4" />
 
 After you connect, if you click the "Pulse Clock" button on the far right, you should see some lights on the Arduino blink.
@@ -62,10 +64,10 @@ some example data might look like
 
 In the example above, the computer is:
 
-*  reading from addresses 0x7f5e and reads the byte 0xaa 
+*  reading from addresses 0x7f5e (0111111101011110 in binary) and reads the byte 0xaa (10101010 in binary)
 *  reading from addresses 0xffff and reads the byte 0x51
 
-But there is nothing on the data line to read from, so it is just reading random noise.
+But there is nothing on the data line to read from, so it is just reading random values from electronic noise.
 
 Let’s try an experiment.  Let’s force the data bus to be a specific value.
 
