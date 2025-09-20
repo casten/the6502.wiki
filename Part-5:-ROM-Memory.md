@@ -109,8 +109,11 @@ We can use this and then can wire A15 to both inputs of one of the NAND gates.  
 
 The output of a NAND gate matches the output of the NOT when the inputs are equal (this could be the same exact signal).  
 
-We can connect the A15 line to both inputs of a NAND in the 74HC00 and get the opposite value out.
-<img width="466" height="689" alt="image" src="https://github.com/user-attachments/assets/18222082-89eb-4cd9-94b4-331da002c7f1" />
+We can connect the A15 line to both inputs of a NAND in the 74HC00 and get the opposite value out as seen below:
+
+| <img width="466" height="689" alt="image" src="https://github.com/user-attachments/assets/18222082-89eb-4cd9-94b4-331da002c7f1" /> |
+|--- |
+| Inverting A15 with a NAND from the 74HC00, on to CE_ of 25C256 |
 
 # Adding the ROM
 Let’s go ahead and add the EEPROM to the breadboard.  As we conventionally do, we’ll orient the chip to have pin 1 on the lower left corner with the semi-circular side notch in the chip on the left side.
