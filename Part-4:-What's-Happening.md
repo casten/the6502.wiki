@@ -9,20 +9,37 @@ After you download and install, plug in the Arduino to your computer with the US
 
 Choose “Arduino Mega or Mega…”.  The COM port # may vary.
 
-Go to the the following link and copy the code, about 150 lines, and paste it into the “sketch”.
+Down the file from following link, open it and then paste it into the “sketch”.
+https://the6502.com/arduino/web_debugger.ino
+You can get a copy/paste-able version here: https://github.com/casten/6502-Debugger/blob/main/browser/web_debugger.ino
 
-Click the “Upload” button, it’s in the upper left corner as well.
+In the Arduino IDE, click the “Upload” button in the upper left corner.
 
 <img width="363" height="91" alt="Upload Detail" src="https://github.com/user-attachments/assets/15439bbb-a6a4-444e-9bc4-619096cf84e6" />
 
 
-This will update the Arduino with that code.  After a few seconds, if you click to view the Serial Monitor at the bottom of the app, you should see something like:
+This will update the Arduino with that code.  After a few seconds, if you look in the "Output" console at the bottom of the app, you should see something like:
+    Sketch uses 19430 bytes (7%) of program storage space. Maximum is 253952 bytes.
+    Global variables use 1210 bytes (14%) of dynamic memory, leaving 6982 bytes for local variables. Maximum is 8192 bytes.
 
-<img width="577" height="115" alt="Serial Monitor After Starting Up" src="https://github.com/user-attachments/assets/2aa6621b-1e25-472a-be5a-f6ec07098a38" />
+Next, open a browser at the following website: [https://the6502.com/web/webdebugger.html](https://the6502.com/web/webdebugger.html)
+You should see:
+<img width="666" height="255" alt="image" src="https://github.com/user-attachments/assets/931ce594-4932-485f-b6fd-c29a1cae889f" />
+
+Click the "Connect Serial" button.  You should see a connection dialog that allows you to select and connection to the Arduino board:
+<img width="669" height="522" alt="image" src="https://github.com/user-attachments/assets/e4934e33-2d71-4f1f-9bd5-aad1321889a4" />
+
+After you connect, if you click the "Pulse Clock" button on the far right, you should see some lights on the Arduino blink.
 
 ## Running the CPU
-At this point, clicking the Step switch will run the clock for a cycle and you should see some new text at the bottom of the screen.  The code running on the Arduino checks the data, address and read/write line and shows it in the following format:
+Clicking the "Pulse Clock" button will run the clock for a cycle.  To see the values of the on the pins, open the debugger output by clicking on the "Show Debugger" button.
 
+After clicking the "Pulse Clock" button a few times, it might look like:
+
+<img width="908" height="975" alt="image" src="https://github.com/user-attachments/assets/cc5bf80b-92eb-487b-a3ff-fc06357e75ba" />
+
+
+The code running on the Arduino and Web Page checks the data, address and read/write line and shows it in the following format:
 
 
     BBBBBBBBBBBBBBBB   BBBBBBBB HHHH A HH
