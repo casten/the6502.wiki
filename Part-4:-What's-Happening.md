@@ -106,8 +106,7 @@ The upper left of the 6502 shown below is pin 40. Data bus line D0 is pin 33, so
 
 To call this a ROM is a real stretch.  It’s only one byte of data, it can never change the value and programming is about as slow as it gets.  If I rush, I can encode 1 bit in 10 seconds.
 
-Nevertheless, we’ll fire up the debugger and hopefully we see something like:
-
+Nevertheless, if we start the clock for 10 seconds, we'll should see something like:
 
     1110101011110010   11101010   eaf2 r ea
     1110101011110010   11101010   eaf2 r ea
@@ -121,7 +120,7 @@ Nevertheless, we’ll fire up the debugger and hopefully we see something like:
     1110101011110110   11101010   eaf6 r ea
     1110101011110111   11101010   eaf7 r ea
  
-We can see the data on the bus reads as ‘ea’, our hand coded value.
+We can see the data on the bus reads as ‘ea’, our hand-hardcoded value.
 
 If you are not seeing ‘ea’, you can use the bit values to see if the pattern looks similar and then you can check your wiring.  If you’ve got the wires reversed, you may be the value ‘57’ and ‘01010111’.
 
@@ -139,8 +138,6 @@ It says if we hold the RESB line low for two clock cycles, the processor will re
 On the 8th cycle it will read the data at address FFFC and then at FFFD.
 
 The data at 0xfffc (low byte) and 0xfffd (high byte) are used to load the and start running a main program.  In the output, this looks like:
-
-
 
     1110101011101011   11101010   eaeb r ea
     1110101011101011   11101010   eaeb r ea
