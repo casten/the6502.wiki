@@ -31,18 +31,18 @@ For Windows, you can use the driver that came with your T48 programmer.  If you 
 
 To flash:
 1.  Be sure the programmer is detected and shown at the bottom of the screen like:
-<img width="822" height="67" alt="image" src="https://github.com/user-attachments/assets/c95e3b44-42f6-4652-844c-6494cf98e775" />
+<img width="822" alt="image" src="https://github.com/user-attachments/assets/c95e3b44-42f6-4652-844c-6494cf98e775" />
 
 If it doesn’t show up, be sure the USB cable is properly connected.  After that, check that the driver is installed properly.
 
 2.  At the top left File menu, choose Load and then navigate to and choose the rom.bin file you made with the Python program.
 After successfully loading, you should see the preview show all the EA data values.  It should look like:
-<img width="1185" height="889" alt="image" src="https://github.com/user-attachments/assets/86a86676-5d33-4bd6-834a-f378099d10c8" />
+<img width="1185" alt="image" src="https://github.com/user-attachments/assets/86a86676-5d33-4bd6-834a-f378099d10c8" />
 
 3. Unlatch the ZIF lever, place the EEPROM in the ZIF socket in the orientation shown on the programmer, and then gently return the latch to the closed/locked position.
 
 4. Click the “PROG.” icon to show the programming dialog.  Click “Program”. When it is done, it should look like:  
-<img width="1184" height="883" alt="image" src="https://github.com/user-attachments/assets/aad1af3a-e248-4593-9ee7-7ecd9feed67e" />
+<img width="1184" alt="image" src="https://github.com/user-attachments/assets/aad1af3a-e248-4593-9ee7-7ecd9feed67e" />
 
 5. Unlatch the ZIP lever, remove the AT28C256, and reinsert it back into the breadboard.  Be sure it is properly oriented (notch to the left) and aligned with the power and ground in the upper left and lower right corners. 
 
@@ -56,13 +56,13 @@ After putting the AT28C256 back in the breadboard, hook back up the debugger.  T
 It may start to become a bit of a rats nest.  Hopefully we’ll get better at this as we practice!
 
 It should look something like:
-<img width="1043" height="525" alt="image" src="https://github.com/user-attachments/assets/52b0e100-0081-4be7-9d0f-428fe815d3a9" />
+<img width="1043" alt="image" src="https://github.com/user-attachments/assets/52b0e100-0081-4be7-9d0f-428fe815d3a9" />
 
 | All the Wires |
 |---|
 
 Perform the reset sequence and if you’ve wired everything up correctly, and in the Web Debugger, you should see the familiar:
-<img width="1000" height="437" alt="image" src="https://github.com/user-attachments/assets/0e1e56ab-0fae-4563-a33b-ac56a6a29cc8" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/0e1e56ab-0fae-4563-a33b-ac56a6a29cc8" />
 
 And there are our ea’s.  But this time they came from the EEPROM, not the hard coded resistors.
 
@@ -84,7 +84,7 @@ Another way to think about this is by what is typically called a memory map.  On
 
 It can be visualized like this:
 
-<img width="654" height="475" alt="image" src="https://github.com/user-attachments/assets/1f5fe8d6-69ab-4bf8-8fca-d8ca33353101" />
+<img width="654" alt="image" src="https://github.com/user-attachments/assets/1f5fe8d6-69ab-4bf8-8fca-d8ca33353101" />
 
 | 6502 to AT28C256 Memory Map |
 |---|
@@ -155,13 +155,13 @@ with open("write_42.bin", "wb") as out_file:
 ```
 
 Run our python program to generate a new program file, write_42.bin.  Loading in Xgpro we can see our program at address 0x0000:
-<img width="738" height="64" alt="image" src="https://github.com/user-attachments/assets/b9cd0b81-b2a4-4f69-a4ca-5d08f25918cf" />
+<img width="738" alt="image" src="https://github.com/user-attachments/assets/b9cd0b81-b2a4-4f69-a4ca-5d08f25918cf" />
 
 Scrolling down to 0x7fff, we can our reset vector address pointing to our program:
-<img width="736" height="40" alt="image" src="https://github.com/user-attachments/assets/4ae260c9-0d74-430d-b222-72c6cab27286" />
+<img width="736" alt="image" src="https://github.com/user-attachments/assets/4ae260c9-0d74-430d-b222-72c6cab27286" />
 
 Flash write_42.bin to the EEPROM and fire up the debugger.  We see:
-<img width="990" height="540" alt="image" src="https://github.com/user-attachments/assets/1f9e571f-b432-49db-8dbe-05ecde313942" />
+<img width="990" alt="image" src="https://github.com/user-attachments/assets/1f9e571f-b432-49db-8dbe-05ecde313942" />
 
 | The output of the write_42.bin program. |
 |----|
