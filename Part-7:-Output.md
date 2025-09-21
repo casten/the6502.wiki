@@ -6,7 +6,7 @@ In this lesson, we’ll be connecting some new hardware to our system that will 
 If we want to add a new piece of hardware, the new hardware will want to watch the address lines and also probably the write line to determine if the CPU is wanting to read or write data from a given address and therefore a specific piece of hardware.  Also we need to keep in mind that when the CPU make a write to the bus (address + data + read/write), that data will only be there for that one cycle.  That is every devices' chance on the bus to get that data before it disappears.
 
 Let’s take a look at the output from our write_42.bin program.
-<img width="990" height="540" alt="image" src="https://github.com/user-attachments/assets/b4441720-d945-40d4-b3a1-3c367d42dcef" />
+<img width="990" alt="image" src="https://github.com/user-attachments/assets/b4441720-d945-40d4-b3a1-3c367d42dcef" />
 
 On line 15, we make the value 0x42 available to whatever is handling address 0x6000.  In this case, nothing.  So 0x42 is shouted into the forest, and no one is there to hear it. 
 
