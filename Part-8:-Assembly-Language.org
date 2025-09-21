@@ -2,6 +2,7 @@ In the last lesson we hooked up the W65C22 Versatile Interface Adapter to the 65
 
 But as our program grows in size and complexity, writing a python program to create an image containing a 6502 machine language program will be very cumbersome.  In the early days of computing, coding was done like to the point of punching holes in cards and stacking them up to provide the computer the program.  Here is a good sized deck of punched cards with a program:
 
+
 <img width="250" height="190" alt="image" src="https://github.com/user-attachments/assets/a79fe8fc-c3bd-474a-949f-d004526f916d" />
 
 
