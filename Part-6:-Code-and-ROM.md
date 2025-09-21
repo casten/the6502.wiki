@@ -8,9 +8,11 @@ The AT28C256 supports 32KB of data.  We’d like to fill up that data up with a 
 
 First, let’s write a small Python program to generate the our Many EA program.
 
+```python
     code = bytearray([0xea]*(32*1024))
     with open("rom.bin", "wb") as out_file:
         out_file.write(code)
+```
 
 This program makes an array of bytes with the byte value 0xea 32K times and writes it to a file named rom.bin.  We’ll save this program as 32K0xea.py.
 Let’s run with program from the command line with the command:
@@ -68,10 +70,11 @@ We’ve successfully hooked up the ROM and read a simple program from it.  Let�
 # A Minor Code Change 
 Our existing program (what writes code) looks like:
 
+```python
     code = bytearray([0xea]*(32*1024))
     with open("rom.bin", "wb") as out_file:
        out_file.write(code) 
-
+```
 
 We are filling up the entire 32K of data and if we think about that as offsets from the data file, it goes from 0x0000 to 0x07fff.  But to make sure it is available we hooked up the highest bit, bit 15 so CE.  So the processor is accessing 0x8000 to 0xffff, but since there is no bit 15 on the ROM, it just sees it as 0x0000 to 0x07fff.  This is kind of tricky, but it means when the processor accesses 0xfffc (1111111111111100 in binary), the rom only sees the last 14 bits, e.g. 0x7FFC (111111111111100 in binary).
 
@@ -93,7 +96,7 @@ Let’s adjust our program to do the following:
 * Fill in the reset vectors to tell the 6503 to read from the beginning of memory of the AT28C256, e.g. 0x0000 for AT28C256 and 0x8000 for 6502.
 * Write a program starting at 0x000 of the AT28C256 (6502 address 0x8000)
 
-```
+```python
    # Still initialize everything to 0xea
    code = bytearray([0xea]*(32*1024))
    # Adjust a couple areas of the ROM data.
@@ -109,17 +112,22 @@ For the program, let’s do something fairly simple.  Let’s start by loading t
 
 Looking at the datasheet in Table 6-4 on page 28, we can find that LDA for immediate, indicated by the # column) is the hex value 0xA9.  Those lines in our program would look like:
 
+```python
     code[0x0000] = 0xA9
     code[0x0001] = 0x42
+```
 
 Next, let’s store that value to a memory address.  That is the STA (Store from A) instruction.  We want to store it at a specific absolute memory address, so that is using the ‘a' column and the opcode is 0x8D.  Then the next two bytes are the memory location.  Let’s store it at memory location 0x6000.  So it would look like:
 
+```python
     code[0x0002] = 0x8D
     code[0x0003] = 0x00
     code[0x0004] = 0x60
+```
 
 Combined it looks like:
-```
+
+```python
     # Still initialize everything to 0xea
     code = bytearray([0xea]*(32*1024))
     # Adjust a couple areas of the ROM data.
