@@ -269,7 +269,7 @@ https://github.com/user-attachments/assets/8d7461ef-f592-4acd-95e5-1180a836fcba
 
 If something looks funky and the pattern doesn’t alternate, check your wiring.  I had to!
 
-If you want to do some debugging and learn another 6502 instruction, ROR, here is an optional exercise:  [Walking LED Exercise](https://github.com/casten/6502-Debugger/wiki/Walking-LED-Exercise)
+If you want to do some debugging and learn another 6502 instruction, ROR, here is an optional exercise:  [Walking LED Example](https://github.com/casten/6502-Debugger/wiki/Walking-LED-Example)
 
 ## Follow Up Questions
 1.  We are using standard breadboards here.  Do you think it would be easier with pre-wired Printed Circuit Boards that you either plugged or soldered the chips into?
