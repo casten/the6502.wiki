@@ -10,7 +10,7 @@
 ## [[Part 5: ROM Memory]]
 ## [[Part 6: Code and ROM]]
 ## [[Part 7: Output]]
-* [[Walking LED Exercise]]
+* [[Walking LED Example]]
 ## [[Part 8: Assembly Language]]
 ## [[Part 9: The LCD Display]]
 * [[Display Debugging Tips]]
