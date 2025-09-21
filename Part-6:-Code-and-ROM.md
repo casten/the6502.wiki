@@ -32,7 +32,7 @@ To flash:
 
 If it doesn’t show up, be sure the USB cable is properly connected.  After that, check that the driver is installed properly.
 
-2.At the top left File menu, choose Load and then navigate to and choose the rom.bin file you made with the Python program.
+2.  At the top left File menu, choose Load and then navigate to and choose the rom.bin file you made with the Python program.
 After successfully loading, you should see the preview show all the EA data values.  It should look like:
 <img width="1185" height="889" alt="image" src="https://github.com/user-attachments/assets/86a86676-5d33-4bd6-834a-f378099d10c8" />
 
@@ -53,7 +53,8 @@ After putting the AT28C256 back in the breadboard, hook back up the debugger.  T
 It may start to become a bit of a rats nest.  Hopefully we’ll get better at this as we practice!
 
 It should look something like:
-| <img width="1043" height="881" alt="image" src="https://github.com/user-attachments/assets/033319af-d76c-405b-9fcc-d76553172fea" /> |
+<img width="1043" height="525" alt="image" src="https://github.com/user-attachments/assets/52b0e100-0081-4be7-9d0f-428fe815d3a9" />
+
 |---|
 |All the Wires|
 
@@ -77,9 +78,10 @@ We are filling up the entire 32K of data and if we think about that as offsets f
 Another way to think about this is by what is typically called a memory map.  One program or system has a memory address space it uses, but that maps to another used by another program or system.
 
 It can be visualized like this:
+
 <img width="654" height="475" alt="image" src="https://github.com/user-attachments/assets/1f5fe8d6-69ab-4bf8-8fca-d8ca33353101" />
 
-|6502 to AT28C256 Memory Map|
+| 6502 to AT28C256 Memory Map |
 |---|
 
 That means if we want to access the memory of the AT28C256, we need to translate the address back and forth.  For example, the 6502 will look at address 0xfffc and 0xfffd for the starting program address.  This will read the memory location 0x7ffc and 0x7ffd.
@@ -91,28 +93,33 @@ Let’s adjust our program to do the following:
 * Fill in the reset vectors to tell the 6503 to read from the beginning of memory of the AT28C256, e.g. 0x0000 for AT28C256 and 0x8000 for 6502.
 * Write a program starting at 0x000 of the AT28C256 (6502 address 0x8000)
 
-    # Still initialize everything to 0xea
-    code = bytearray([0xea]*(32*1024))
-    # Adjust a couple areas of the ROM data.
-    # The 6502 reset vector location is 0xfffc, so for the AT28C256, that is 0x7ffc and 0x7ffd  
-    # We do this as 0x00 and then 0x80 as 6502 stores integers in a little endian format
-    code[0x7ffc] = 0x00
-    code[0x7ffd] = 0x80
-    with open("rom.bin", "wb") as out_file:
+```
+   # Still initialize everything to 0xea
+   code = bytearray([0xea]*(32*1024))
+   # Adjust a couple areas of the ROM data.
+   # The 6502 reset vector location is 0xfffc, so for the AT28C256, that is 0x7ffc and 0x7ffd  
+   # We do this as 0x00 and then 0x80 as 6502 stores integers in a little endian format
+   code[0x7ffc] = 0x00
+   code[0x7ffd] = 0x80
+   with open("rom.bin", "wb") as out_file:
       out_file.write(code)
+```
 
 For the program, let’s do something fairly simple.  Let’s start by loading the value 42 into a register named the accumulator.  This is done with the LDA (LoaD A) instruction, and we’ll use the version that uses an immediate value since we are going to just specify 0x42.
 
 Looking at the datasheet in Table 6-4 on page 28, we can find that LDA for immediate, indicated by the # column) is the hex value 0xA9.  Those lines in our program would look like:
+
     code[0x0000] = 0xA9
     code[0x0001] = 0x42
 
 Next, let’s store that value to a memory address.  That is the STA (Store from A) instruction.  We want to store it at a specific absolute memory address, so that is using the ‘a' column and the opcode is 0x8D.  Then the next two bytes are the memory location.  Let’s store it at memory location 0x6000.  So it would look like:
+
     code[0x0002] = 0x8D
     code[0x0003] = 0x00
     code[0x0004] = 0x60
 
 Combined it looks like:
+```
     # Still initialize everything to 0xea
     code = bytearray([0xea]*(32*1024))
     # Adjust a couple areas of the ROM data.
@@ -129,6 +136,7 @@ Combined it looks like:
     code[0x0004] = 0x60
     with open("write_42.bin", "wb") as out_file:
        out_file.write(code)
+```
 
 Run our python program to generate a new program file, write_42.bin.  Loading in Xgpro we can see our program at address 0x0000:
 <img width="738" height="64" alt="image" src="https://github.com/user-attachments/assets/b9cd0b81-b2a4-4f69-a4ca-5d08f25918cf" />
