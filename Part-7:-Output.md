@@ -163,7 +163,7 @@ Now that it is all hooked up, let’s write a program that will:
 * Send some data to the W65C22
 * Hopefully see some lights dance!
 Let’s revisit the previous program:
-```
+```python
 # Still initialize everything to 0xea
 code = bytearray([0xea]*(32*1024))
 
@@ -188,7 +188,7 @@ with open("save_42.bin", "wb") as out_file:
 First, let’s reformat things to be a little clearer since we’ll be adding more commands.
 
 Let’s put the meat of the program in a separate section.  This is just a code formatting change and it should produce the same result for now.
-```
+```python
 code = bytearray([
   0xA9, 0x42,       # Store the value 0x42 in the Accumulator
   0x8D, 0x00, 0x60  # Write that value to memory address 0x6000
@@ -212,7 +212,7 @@ The first thing we want to do is set the data direction for the register for Por
 
 We need to choose which direction we want to use for Port B.  Table 2-1 shows if we set the bit value for the second bit, we’ll be configuring the direction for each of the Port bits using the value from the Data lines.  To do that, we use the address 0x6002.  In table 2-2, it says we use a “1” for each bit to configure it for output.  Since there are 8 bits, 11111111 = 0xff in hex.  So we want to write 0xff to 0x6002 to put it into the correct mode.  Let adjust our program to write 0xff rather than 0x42 and then write to 0x6002 rather than 0x6000.  That should look like:
 
-```
+```python
 code = bytearray([
   0xA9, 0xff,       # Store the value 0xff in the Accumulator
   0x8D, 0x02, 0x60,  # Write that value to memory address 0x6002 to configure
@@ -223,7 +223,7 @@ code = bytearray([
 Now at this point, we are ready to write the data to be latched into Port B.
 
 Since each bit of the Port B has an led, let’s use an alternating pattern: 01010101 which in hex is 0x55.  And then let’s do another after that, we’ll do the other alternating patter: 10101010 which is 0xaa.
-```
+```python
 code = bytearray([
   0xA9, 0xff,       # Store the value 0xff in the Accumulator
   0x8D, 0x02, 0x60, # Write that value to memory address 0x6002 to configure
@@ -242,7 +242,7 @@ We can use the JMP instruction to jump to that part of memory.  The jump opcode 
      0x4c, 0x05, 0x80  # Jump back to 0x8005
 
 And that is it.  Our new lightshow program is:
-```
+```python
 code = bytearray([
   0xA9, 0xff,       # Store the value 0xff in the Accumulator
   0x8D, 0x02, 0x60, # Write that value to memory address 0x6002 to configure
