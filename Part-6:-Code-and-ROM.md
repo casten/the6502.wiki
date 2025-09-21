@@ -55,8 +55,8 @@ It may start to become a bit of a rats nest.  Hopefully we’ll get better at th
 It should look something like:
 <img width="1043" height="525" alt="image" src="https://github.com/user-attachments/assets/52b0e100-0081-4be7-9d0f-428fe815d3a9" />
 
+| All the Wires |
 |---|
-|All the Wires|
 
 Perform the reset sequence and if you’ve wired everything up correctly, and in the Web Debugger, you should see the familiar:
 <img width="1000" height="437" alt="image" src="https://github.com/user-attachments/assets/0e1e56ab-0fae-4563-a33b-ac56a6a29cc8" />
@@ -147,8 +147,8 @@ Scrolling down to 0x7fff, we can our reset vector address pointing to our progra
 Flash write_42.bin to the EEPROM and fire up the debugger.  We see:
 <img width="990" height="540" alt="image" src="https://github.com/user-attachments/assets/1f9e571f-b432-49db-8dbe-05ecde313942" />
 
-[The output of the write_42.bin program.]
-[---]
+| The output of the write_42.bin program. |
+|----|
 
 Looking at the output for each lines we see:
 
