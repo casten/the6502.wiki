@@ -15,6 +15,6 @@ Since we have the lines running to the ROM, we can share the connections from th
 | Rerouting the Data lines to make room for the Debugger Hat data monitor wires. |
 |---|  
 
-* You can look at[ the output here](https://riepling.atlassian.net/wiki/spaces/MA/pages/133791749) to compare what you get against what we expect. 
+* You can look at[ the output here](https://github.com/casten/the6502/wiki/Show-%27H%27-Debugger-Output) to compare what you get against what we expect. 
 
 * Reflash your ROM with the “all 0xeaea” image and see if that output matches what we got earlier.  If that is not looking right, you can work backwards until that is working properly.  It’s usually a matter of a loose wire.
