@@ -153,3 +153,50 @@ Hooking it all up, we should have something like:
 | RAM Fully Wired Up |
 |---|
 
+Here’s a close up of the NAND decoding wiring:
+
+![ba5f550e-f8e7-4fac-8d1c-69aee6be1d1e](https://github.com/user-attachments/assets/f5dcb5ed-5242-4927-97b3-0b3a8a054a61)
+
+With that done, we should have everything we need to be able to return from our subroutines.
+
+Previously when we read from the stack, we got garbage, but now:
+
+```
+1000000001101010   01100000   806a r 60  62. rts (ReTurn from Subroutine)
+1000000001101011   10001101   806b r 8d  62.    Busy Cycle*
+0000000111111000   11000110   01f8 r c6  62.    Busy Cycle*
+0000000111111001   00001110   01f9 r 0e  62.    Read from Stack Ptr Low-Byte
+0000000111111010   10000000   01fa r 80  62.    Read from Stack Ptr High-Byte
+1000000000001110   10000000   800e r 80  21. Continue from calling code
+```
+
+So it’s all working.
+
+# Some Code Improvements
+
+One of the problems you might notice with the display is that if you reset the board, the display doesn’t reset.  There is no reset pin, so when we reset, it maintains its previous state.  If you run the program again, it starts writing again where it left off.  Here is a photo where it was run twice:
+
+<img width="838" alt="186d9fc0-1bb5-4060-acea-b562500c0dff" src="https://github.com/user-attachments/assets/217bfd06-a886-43ca-9fbe-b8d41fb1d560" />
+| Hello World He? |
+|---|
+
+If we look at the datasheet for the LCD Controller, the first instruction in Table 6 shows “Clear display” which is 0 0 0 0 0 0 0 1.  So we can add that to our program’s startup code:
+
+<img width="721" alt="9737d9e1-849e-49cd-8e37-1a4bcebc4766" src="https://github.com/user-attachments/assets/3b8eb091-3294-465a-8987-b1aaf141010d" />
+
+If you compile and reprogram the ROM, when you hit the reset button, the screen will clear at the beginning.
+
+# Follow Up Questions 
+
+1. Looking at our final memory map, we’ve got some big chunks of the address space unused.
+   a. How could we shrink those spaces given the techniques we have been using?
+   b. For what our computer is capable of now, how useful would that extra memory be?
+
+2. Recall the Stack memory range is 0x0100 through 0x01ff.  How many bytes is this?
+   a. Each time we call JSR, the return address is pushed on the stack.  How many times can we call a subroutine safely?  Why?
+   b. Could we have a subroutine call itself?  
+     i. If so, could we do it safely?
+     ii.  Could we write a program that was aware of the remaining stack and determine if it was safe to make a subroutine call?
+3. The kit comes with a 1Mhz oscillator.  That’s one million cycles per second!  
+  a. Does the current program work properly at that clock speed?
+  b.  What factors might contribute to instability of our system at this speed?
