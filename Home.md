@@ -3,8 +3,8 @@ For a brief overview, see: [the following presentation](https://docs.google.com/
 
 This Wiki contains the detailed steps of that workshop.
 
-* [Introduction](https://riepling.atlassian.net/wiki/spaces/MA/pages/119177587/Introduction)
-* [Background: What the What?](https://riepling.atlassian.net/wiki/spaces/MA/pages/119668737/Background+What+the+What)
+* [Introduction](https://github.com/casten/the6502/wiki/Introduction)
+* [Background: What the What?](https://github.com/casten/the6502/wiki/Background%3A-What-the-What%3F)
 * [Part 1: Wiring, Prototyping and Breadboarding](https://riepling.atlassian.net/wiki/spaces/MA/pages/120127498/Part+1+Wiring+Prototyping+and+Breadboarding)
 * [Part 2: The CPU](https://riepling.atlassian.net/wiki/spaces/MA/pages/119963664/Part+2+The+CPU)
 * [Part 3: Intro to Debugging](https://riepling.atlassian.net/wiki/spaces/MA/pages/122552328/Part+3+Intro+to+Debugging)
