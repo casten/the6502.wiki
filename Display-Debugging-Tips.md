@@ -8,9 +8,14 @@ Here are some troubleshooting tips.
 |---|  
 
 If you hooked up the data lines directly from the 6502 to the 65C22, there may be no more room for the Debugger Hat’s Data lines monitoring wires like this:  
-![425509a7-b4ee-48b7-a244-e1a44dbfb997](https://github.com/user-attachments/assets/12fa7a41-0d0d-4c82-9177-7a08a896a318)  
+![425509a7-b4ee-48b7-a244-e1a44dbfb997](https://github.com/user-attachments/assets/12fa7a41-0d0d-4c82-9177-7a08a896a318)
+|The 65C02 to 65C22 data lines.|
+|---|  
+
 If that is the case, how can we plug in the Debugger Hat’s wires to monitor the Data line values?    
+
 Since we have the lines running to the ROM, we can share the connections from there.  My wires were too short, so I had to make some longer wires to make the reach.  
+
 ![5d50ba03-26fb-4b0f-b553-dbe8dc5a64b7](https://github.com/user-attachments/assets/0bd2bd17-b95d-40b9-8d27-ab688ab36d91)
 | Rerouting the Data lines to make room for the Debugger Hat data monitor wires. |
 |---|  
