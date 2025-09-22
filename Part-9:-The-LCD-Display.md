@@ -219,172 +219,163 @@ Now we’ll use this to toggle the enable bit so the display can read the data a
 
 Combined, everything for Step 2 in the example looks like:
 
-
-
+```asm
   lda #%00111000   ;8 bit mode, 2 line display, 5x8 font
   sta PORTB
+
   lda #0  ;Clear RS/RW/E
   sta PORTA
+
   lda #E  ; Set E to send the instruction.
   sta PORTA
+
   lda #0  ;Clear RS/RW/E
   sta PORTA
- 
+``` 
 
-3. Display On/Off Control
+## 3. Display On/Off Control
 The next line in the example is:  0 0 0 0 0 0 1 1 1 0
 
 The next instruction is to turn on the display.  Looking at Table 6, the format is:
-
-
-
+```
 0 0 0 0 0 0 1    D                 C                B
 Display On/Off   Display On/Off    Cursor On/Off    Cursor Blink On/Off
+```
 So this is means:
-
-
-
+```
 0 0 0 0 0 0 1            1                 1                0
 Display On/Off Command   Display=On        Cursor=On        Cursor Blink=Off
+```
 We then uses the same  Port A clearing, enabling E and clearing again to use this command.
-
-
-
+```asm
   lda #%00001110   ;Display On, Cursor On, No Cursor Blink
   sta PORTB
+
   lda #0  ;Clear RS/RW/E
   sta PORTA
+
   lda #E  ; Set E to send the instruction.
   sta PORTA
+
   lda #0  ;Clear RS/RW/E
   sta PORTA
+```
+
 This will be a familiar pattern.
 
-4. Entry Mode Set
+## 4. Entry Mode Set
 The next command int he example is: 0 0 0 0 0 0 0 1 1 0 
 
 Back at Table 6 we see
-
-
-
+```
 0 0 0 0 0 0 0 1    I/D                 S
 Entry Mode Set     Move Direction      Display shift
+```  
 To understand this, we’ll refer to the page 26 section for Entry Mode Set.
 
-I/D: Increments (I/D = 1) or decrements (I/D = 0) the DDRAM address by 1 when a character code is written into or read from DDRAM.
+> I/D: Increments (I/D = 1) or decrements (I/D = 0) the DDRAM address by 1 when a character code is written into or read from DDRAM.
+>
+> The cursor or blinking moves to the right when incremented by 1 and to the left when decremented by 1. The same applies to writing and reading of CGRAM. 
+>
+> S: Shifts the entire display either to the right (I/D = 0) or to the left (I/D = 1) when S is 1. The display does not shift if S is 0. 
+>
+> If S is 1, it will seem as if the cursor does not move but the display does. The display does not shift when reading from DDRAM. Also, writing into or reading out from CGRAM does not shift the display.
 
-The cursor or blinking moves to the right when incremented by 1 and to the left when decremented by 1. The same applies to writing and reading of CGRAM. 
-
-S: Shifts the entire display either to the right (I/D = 0) or to the left (I/D = 1) when S is 1. The display does not shift if S is 0. 
-
-If S is 1, it will seem as if the cursor does not move but the display does. The display does not shift when reading from DDRAM. Also, writing into or reading out from CGRAM does not shift the display.
 
 This display controller has 64 bytes of memory (CGRAM) that is can hold  characters in.  Our display can only show 16x2 or 32 characters at a time.  Where those are put into memory as we incrementally add data and how the view into that memory is shifted (or not) is controlled by this command.  
-
-
-
+```
 0 0 0 0 0 0 0 1    1              0
 Entry Mode Set     1=Increment    0=No Display Shift   
+```  
 The display controller gives us the option to increment the position of the next character either right (1) or left (0).  This allows us to write the text forwards or backwards.  Here 1 means we increment and put the next character to the right.
 
 It can also shift the viewable characters based on the direction of the Increment.  Or if 0, no shift is made.  Since this is 0, no shifting is done.
 
 The should look like:
-
-
-
+```asm
   lda #%00000110   ;Entry Mode Set: Increment, No Display Shift
   sta PORTB
+```
 And after this command, we again would clear, set E and then clear Port A again.
 
-5. Write data to CGRAM/DDRAM 
+## 5. Write data to CGRAM/DDRAM 
 The next step is actually writing data to the screen.  Finally!
 
 The value given is:  1 0 0 1 0 0 1 0 0 0
 
-Looking at Table 6 on page 25, we see
-
-
-
+Looking at Table 6 on page 25, we see  
+```
 1 0               0 1 0 0 1 0 0 0
 Write data to     Write data
 CG or DDRAM
+```  
 In this case, it is for data=01001000
-
-
-
+```
 1 0               Data
 1 0               01001000
-Binary 01001000 = 0x48 hex.  There is a standard called ASCII which is a way to convert numbers from 0-255 (0-0xff) into alpha-numeric characters like “A”, “b”, “c”, “1”, “2”, “!”, etc.
-
+```  
+Binary 01001000 = 0x48 hex.  There is a standard called ASCII which is a way to convert numbers from 0-255 (0-0xff) into alpha-numeric characters like “A”, “b”, “c”, “1”, “2”, “!”, etc.  
 0x48 is capital “H”.
-
-
-
+```asm
   lda #%1001001000   ;Write Data, 0x48 = "H"
   sta PORTB  
+```
 A nice feature of Assembly is the fact that we can specify ASCII directly without using bits or hex.  This is a lot easier to read.  For this, we put the letter in quotes like:
-
-
-
+```
   lda #"H"  
-And it is self-commenting.
-
-So we’ll use this command and follow up the the Toggling of E on Port A afterwards.
-
-But there is a difference between how were were toggling the E before.
-
+```
+And it is self-commenting.  
+So we’ll use this command and follow up the the Toggling of E on Port A afterwards.  
+But there is a difference between how were were toggling the E before.  
 Previously, we were not sending any data, we were just configuring the registers.  But now, we are sending data.  So we need to set the first bit to enable writing of the data, but zero out the E bit.
-
-
-
+```asm
   lda #RS
   sta PORTA
+```  
 Now we need to have both RS and E active.  We can do that with the logical OR operator, the “|” character.
-
-
-
+```asm
   lda #(RS|E)
   sta PORTA
+```
 And then go back to just RS being enabled. 
-
-
-
+```asm
   lda #RS
   sta PORTA
+```  
 Combined, that looks like:
-
-
-
+```asm
   lda #RS
   sta PORTA
   lda #(RS|E)
   sta PORTA
   lda #RS
   sta PORTA
- 
+ ```
 
 All together, our program is now very long and should look like:
-
-
-
+```asm
   PORTB = $6000
   PORTA = $6001
   DDRB  = $6002
   DDRA  = $6003
+
   E  = %10000000
   RW = %01000000
   RS = %00100000
+
   .org $8000  ;Map the program to memory address 0x8000
 reset:
   ; 1. Setting up the W65C22
   lda #%11111111    ;Load A with 11111111, all A pins are output
   sta DDRB          ;Write A to address 6002.  This will configure the W65C22.
+
   lda #%11100000    ;Load A with 11100000, top 3 pins on B are output
   sta DDRA          ;Write A to address 6002/DDRA.
+
   ; 2. Function Set
   lda #%00111000   ;8 bit mode, 2 line display, 5x8 font
   sta PORTB
+
   ; Toggle E on the Display
   lda #0
   sta PORTA  
@@ -392,9 +383,11 @@ reset:
   sta PORTA
   lda #0
   sta PORTA
+
   ; 3. Display on/off control
   lda #%00001110   ;Display On, Cursor On, No Curdor Blink
   sta PORTB
+
   ; Toggle E on the Display
   lda #0
   sta PORTA  
@@ -402,9 +395,11 @@ reset:
   sta PORTA
   lda #0
   sta PORTA
+
   ; 4. Entry mode set
   lda #%00000110   ;Entry Mode Set: Increment, No Display Shift
   sta PORTB          
+
   ; Toggle E on the Display
   lda #0
   sta PORTA  
@@ -412,6 +407,7 @@ reset:
   sta PORTA
   lda #0
   sta PORTA
+
   ; 5. Display an "H"
   lda #"H"   ;Write Data, 0x48 = "H"
   sta PORTB
@@ -421,32 +417,34 @@ reset:
   sta PORTA
   lda #RS
   sta PORTA
+
 loop:
   jmp loop
+
   .org $fffc
   .word reset
   .word $0000
- 
+```
 
 If everything goes well, after around 118 cycles(!) you should see the H displayed.
 
-H.jpg
-The H
+![cd951027-825e-457b-a492-a2d70a4144f7](https://github.com/user-attachments/assets/df36f643-ae94-4840-be94-0dc8d3ca5e41)  
+| The H |
+|---|
+
 If you got this working, great job!  With the “H” written, writing the rest just requires repeating what we did for the rest of the letters in the phrase “Hello World!”.
 
-image-20250905-154303.png
-Victory!  Hello World!
+<img width="1280" alt="7a1e4107-6593-417d-884e-3918cd371aa6" src="https://github.com/user-attachments/assets/1d191375-53e4-432f-9b46-5832c0a6e592" />  
+| Victory!  Hello World! |
+|---|
  
+We’ll not write it out, but you can find a [copy of the program here](https://github.com/casten/the6502/blob/main/code/asm/hello-world.s).
 
-We’ll not write it out, but you can find a copy of the program here.
+If you had problems with getting the “H” to show up, you can [some debugging tips here]().
 
-If you had problems with getting the “H” to show up, you can [some debugging tips here](https://riepling.atlassian.net/wiki/spaces/MA/pages/133496838).
-
-Can We Make the Code Simpler?
+# Can We Make the Code Simpler?
 If we look at the binary output from our Hello World program, we see:
-
-
-
+```
 $ xxd a.out | head -n 20
 00000000: a9ff 8d02 60a9 e08d 0360 a938 8d00 60a9  ....`....`.8..`.
 00000010: 008d 0160 a980 8d01 60a9 008d 0160 a90e  ...`....`....`..
@@ -468,10 +466,11 @@ $ xxd a.out | head -n 20
 00000110: 8d00 60a9 208d 0160 a9a0 8d01 60a9 208d  ..`. ..`....`. .
 00000120: 0160 a921 8d00 60a9 208d 0160 a9a0 8d01  .`.!..`. ..`....
 00000130: 60a9 208d 0160 4c36 81ea eaea eaea eaea  `. ..`L6........
+```
+
 We have around 0x40 (64) bytes of setup, and then for each subsequent character, about 16 bytes of code.  That’s a lot of repetition.  Also, remember we had a ton of copy + paste code.  Wouldn’t it be better if we could unify all those common instructions and then just do something like:
-
-
-
+```
 hw = "Hello World!"
 run_code print_letters hw
+```
 In the next lesson we’ll work on exactly that.  We’ll learn what it takes to write reusable code and get that to work on our system.
