@@ -8,7 +8,7 @@ Stores 262,144 bit or 32KB of memory.
 
 We’re using a 28 pin PDIP (Plastic Dual Inline Pin) package.
 
-We’ll refer to it as 6C62256 from here on out.  The pin configuration is as follows:
+We’ll refer to it as 6C62256 from here on out.  The pin configuration is as follows:  
 <img width="264" alt="0b83584c-f77b-451d-a405-432b9b217ee5" src="https://github.com/user-attachments/assets/57bb0bec-0aa6-40bd-9d9b-b5e41436f6be" />
 
 | AS6C62256 RAM Pin Out |
@@ -199,4 +199,8 @@ If you compile and reprogram the ROM, when you hit the reset button, the screen 
      ii.  Could we write a program that was aware of the remaining stack and determine if it was safe to make a subroutine call?
 3. The kit comes with a 1Mhz oscillator.  That’s one million cycles per second!  
   a. Does the current program work properly at that clock speed?
-  b.  What factors might contribute to instability of our system at this speed?
+  b. What factors might contribute to instability of our system at this speed?
+
+4. Rather than spanning the busses from component to component in a daisy-chain manner, what might another wiring strategy be?  
+  a. Is there enough room to pull that off with just two boards?
+  b. Would any additional resources be needed?
