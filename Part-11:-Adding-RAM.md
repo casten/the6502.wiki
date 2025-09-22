@@ -71,7 +71,8 @@ Section 4.10 of the 65C02 Data sheet says:
 
 We should definitely support that range of 256 bytes between 0x100 and 0x1ff.  We also would like to support more memory than just the stack.  Looking back at our current memory map from Part 10.
 
-<img width="429" alt="438983a1-5675-45ea-a924-b74b01bcf462" src="https://github.com/user-attachments/assets/ea8d6b88-0936-4964-acc0-589ace383667" />
+<img width="429" alt="438983a1-5675-45ea-a924-b74b01bcf462" src="https://github.com/user-attachments/assets/ea8d6b88-0936-4964-acc0-589ace383667" />  
+
 | The Memory Map So Far |
 |---|
 
@@ -83,7 +84,8 @@ Let’s go ahead and plan to to use 0x0000 through 0x3fff.  This will give us:
 | 0x0100 - 0x01ff | 256 | Stack Memory |
 | 0x0200 - 0x3000 | 11K | More Normal Memory |
 
-Let’s update out memory map with this info.  We’ll also add some more info to help make it a bit more readable.
+Now let’s update out memory map with this info.  
+We can also add some more info to the table to help make it a bit more readable.
 
 <img width="558" alt="14f4d97c-ec9b-48aa-8dda-0faf8dded06f" src="https://github.com/user-attachments/assets/5136f262-6994-49ea-b144-780c1d5d904b" />
 
