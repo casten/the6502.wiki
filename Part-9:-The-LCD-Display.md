@@ -20,7 +20,7 @@ The next lines are:
 
 We can power up the system to see if it lights up.  We can also tune the LCD contrast with the potentiometer.  A good setting is just to where the text blocks are not visible.
 
-Powered on, it should look s
+Powered on, it should look like:
 
 <img width="1280" alt="a752ddc8-3e3e-403d-a951-8e941455e277" src="https://github.com/user-attachments/assets/b083810a-611a-49d2-8de2-053c9c58581f" />
 omething like:
@@ -53,20 +53,20 @@ Luckily, we have the Port A of the W65C22 that we haven’t used yet.  Let’s u
 (we’ll skip the photo as it just 3 more of what we had before)
 
  
-
-Adding Port A
+# Adding Port A
 We’re going to be writing bits to Port A and B of the W65C22.  Let’s set up Port A and also do a bit of housework to make it a bit more readable.
 
 Let’s review that code in our previous program:
 
-
-
+```asm
  .org $8000  ;Map the program to memory address 0x8000
 reset:
   lda #$ff    ;Load A with 0xff, the value that means all registers 
               ;  should be outputs
   sta $6002   ;Write A to address 6002.  This will configure the W65C22. 
 ...
+```
+
 On line 3 we load 0xff into A and then write to 0x6002 (Port B).  Let’s use what’s called a symbol to make this a bit easier to read.  We’ll define a symbol PORTB and give it the value 0x6002 ($6002).
 And while we are in there, let’s make one for Port A as well.  Next, we’ll use those to initialize Ports B and A.  
 
@@ -78,12 +78,12 @@ We’ll also make symbols for the configuration of the data direction addresses 
 
 We previously configured the “Data DiRection” of Port B at address 0x6002.  Let’s do the same for A and give them both named, DDRs, DDRA, DDRB.
 
-
-
+```asm
   PORTB = $6000
   PORTA = $6001
   DDRB  = $6002
   DDRA  = $6003
+
   .org $8000  ;Map the program to memory address 0x8000
 reset:
   lda #$ff    ;Load A with 0xff, the value that means all registers 
@@ -92,12 +92,12 @@ reset:
   lda #$07    ;Load A with 0x07, the value that the last 3 registers 
               ;  should be outputs
   sta DDRA   ;Write A to address 6002/DDRA.
+```
+
 Actually, it turns out the Assembler understands bit values, so we can convert those to bit patterns to be a little more readable.  The syntax for bits is %bbbbbbbb, like %11111111 for all the bits as ones.
 
 Let’s change a couple of those hex values to be bit patterns.
-
-
-
+```asm
   PORTB = $6000
   PORTA = $6001
   DDRB  = $6002
@@ -110,27 +110,31 @@ reset:
   lda #%11100000    ;Load A with 11100000, indicating the top 3 registers 
                     ;  should be outputs
   sta DDRA   ;Write A to address 6002/DDRA.
- 
+``` 
 
 Now, that we’ve got Port A set up, what do we need to do to get things to display?
 
 Let’s refer to the [HD44780 Datasheet](https://cdn.sparkfun.com/assets/9/5/f/7/b/HD44780.pdf) and see what it says.
 
-Pin Functions
+# Pin Functions
 Page 8 shows:
 
-image-20250904-091700.png
+<img width="591" alt="8daf9c0b-975a-4f1e-8abe-c9040a41e141" src="https://github.com/user-attachments/assets/837ed4a9-add4-4eb9-a2d3-2b24ac22e6b8" />
+
 Those are our new pins that we’ve connected to Port A.
 
 And later on pages 24 and 25, Table 6 shows:
 
-image-20250904-092020.png
-image-20250904-092038.png
+
+<img width="612" alt="464bc819-9434-4f0c-bba6-cc9729379411" src="https://github.com/user-attachments/assets/6ca42245-7ce2-48ba-855c-a7cc42788d4b" />
+
+<img width="597"  alt="ecffbe65-3f14-4fc0-924e-89c64e30d9fc" src="https://github.com/user-attachments/assets/86c193e6-3763-4372-81ca-bd82fa3af8ef" />
+
 This is showing the configuration for all of our Port A and B lines that we need to set data on in order to do things with the display.  
 
 In Table 6, we can see that the first group where the RS group is set to 0 are instructions to configure or manage the display, but not write characters.  And then in the next group where RS is a 1, that is for writing (or reading!) actual character data.  That’s right, you can actually read data from the screen module.  We won’t be using that, but it might be an interesting feature for use another time.
 
-Example Instructions and Code
+# Example Instructions and Code
 If we look through the datasheet on page 43, we find Table 13 with a nice example of a set of commands to get it to initialize the display and write some characters.
 
 image-20250904-185119.png
