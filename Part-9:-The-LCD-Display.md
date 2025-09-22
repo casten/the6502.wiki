@@ -137,101 +137,85 @@ In Table 6, we can see that the first group where the RS group is set to 0 are i
 # Example Instructions and Code
 If we look through the datasheet on page 43, we find Table 13 with a nice example of a set of commands to get it to initialize the display and write some characters.
 
-image-20250904-185119.png
- 
+<img width="596" alt="913f1cac-ce79-4a9d-b617-945c8cb53940" src="https://github.com/user-attachments/assets/9fbf2e7d-6d5b-4465-8774-8de5de31d46d" />
 
 Let’s look at each instruction and cross reference Table 6 to understand what each is doing.
 
-1. Power Supply On
-We’ve got this working!
+## 1. Power Supply On
+* We’ve got this working!
 
-
-2.  Function Set 
-The next line has 0 0 0 0 1 1 1 0  * *
-
-Here we have 4 leading 0’s and then a 1.  In Table 6, that is the 6th row.  The format of that command is:
-
-
-
+## 2.  Function Set 
+The next line has 0 0 0 0 1 1 1 0  * *  
+Here we have 4 leading 0’s and then a 1.  In Table 6, that is the 6th row.  The format of that command is:  
+```
 0 0 0 0 1        DL            N                F                    *      *
 Function set   Data length   Number of lines  Character font       ignored ignored 
+```  
 So the parameters are:
-
-Data Length = 1
-
-Number of lines = 1
-
-Character font = 0
+* Data Length = 1
+* Number of lines = 1
+* Character font = 0
 
 And looking towards the end of Table 6, we see:
 
-image-20250904-184409.png
-DL: 1 = 8bits of data, 0 = 4 bits
+<img width="588" alt="53dd9f0c-cd80-4a24-bfbb-bea028718326" src="https://github.com/user-attachments/assets/ccc1614d-a314-4e29-ad78-c1e4809e275d" />
 
-N: 1 = 2 display lines, 0 = 1 line
-
-F: 1 = 5x10 dots, 0 = 5x8 dots
+* DL: 1 = 8bits of data, 0 = 4 bits
+* N: 1 = 2 display lines, 0 = 1 line
+* F: 1 = 5x10 dots, 0 = 5x8 dots
 
 That means our command requests:
 
-8 bits of data
-
-2 lines
-
-the 5x8 dot font
+* 8 bits of data
+* 2 lines
+* the 5x8 dot font
 
 Let’s add this instruction to the display.
 
 The last 8 bits of the 0 0 0 0 1 1 1 0  * * command are:
 
-0 0 1 1 1 0 * * (we’ll use 0’s for the *'s)
+    0 0 1 1 1 0 * * (we’ll use 0’s for the *'s)
 
-
-
+```asm
   lda #%00111000   ;8 bit mode, 2 line display, 5x8 font
   sta PORTB
- 
+``` 
 
 The last bits are mapped to Port A.  Recall Port A is mapped as follows
-
-E → Port A7
-
-RW → Port A6
-
-RS → Port A5
+* E → Port A7
+* RW → Port A6
+* RS → Port A5
 
 In this example, RS and RW are both 0 (the left most bits of our command).  We also want to have E set to zero since we are not reading to or writing from the data right now.  For Port A we want:
 
 *****000
 
 The leading ones are also 0’s, so in the end, it is just zeros
-
-
-
+```asm
   lda #%00000000    ;RS, RW get the last two 0 bits, E = 0 and the rest as well 
   sta PORTB
- 
+```
 
 So those are the instructions we need to use set up Port A and Port B so the display can be configured correctly.
 
 To actually send the command, we need to toggle the E bit.  Let’s define some new helpers for the configuration registers mapped to Port A to make this more clear.
-
-
-
+```
 E  = %10000000
 RS = %01000000
 RW = %00100000
+```
+
 Now we’ll use this to toggle the enable bit so the display can read the data and accept the command.  The sequence is: Clear the E bit, set the E bit, and then clear it again. 
-
-
-
+```asm
   lda #0
   sta PORTA
+
   lda #E
   sta PORTA
+
   lda #0
   sta PORTA
- 
+``` 
 
 Combined, everything for Step 2 in the example looks like:
 
