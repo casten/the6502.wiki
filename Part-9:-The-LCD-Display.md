@@ -4,50 +4,53 @@ Let’s plug it into the breadboard.  The pins are labeled on the top of the LCD
 
 Here we are:
 
-image-20250904-014616.png
+<img width="1280" alt="6ef06c18-042c-4e2c-b473-67ac6a285c9a" src="https://github.com/user-attachments/assets/a31cdf0d-3bb2-4d66-96ee-6bc7ac72bcc1" />
+
 The next lines are:
+* V0 - This adjusts the contrast of the display.  We’ll use a potentiometer.  This is an adjustable 10K Ohm resistor with 3 legs.  
 
-V0 - This adjusts the contrast of the display.  We’ll use a potentiometer.  This is an adjustable 10K Ohm resistor with 3 legs.  
+<img width="125" alt="726036bf-2ebd-42c9-99a2-acb779e7a692" src="https://github.com/user-attachments/assets/917fa261-1790-4735-ba3a-73624d6bd87d" />
 
-image-20250904-020910.png
-We’ll hook the inner pin to ground and one of the ours ones to V0.
+   * We’ll hook the inner pin to ground and one of the ours ones to V0.
 
-The next 8 lines are the data lines which we will be hooking up to port B of the W65C22.
-
-The last two are for the backlight.
-
-A - This is the anode, so we’ll hook that up to +5V.
-
-K - This is the cathode.  That goes to ground.
+* The next 8 lines are the data lines which we will be hooking up to port B of the W65C22.
+* The last two are for the backlight.
+   * A - This is the anode, so we’ll hook that up to +5V.
+   * K - This is the cathode.  That goes to ground.
 
 We can power up the system to see if it lights up.  We can also tune the LCD contrast with the potentiometer.  A good setting is just to where the text blocks are not visible.
 
-Powered on, it should look something like:
+Powered on, it should look s
 
-image-20250904-022302.png
+<img width="1280" alt="a752ddc8-3e3e-403d-a951-8e941455e277" src="https://github.com/user-attachments/assets/b083810a-611a-49d2-8de2-053c9c58581f" />
+omething like:
+
 Now let’s hook up the data lines between W65C22 Port B (pins 10-17) and D0-D7 on the display.  
 
 Be sure that you have a little extra slack in the wires so we can move them around a bit.
 
 Straight across it should look like:
 
-image-20250904-023919.png
-Wires straight across.
+<img width="1280" height="788" alt="8a153d4c-2bdb-43ef-ae77-12b7255c7625" src="https://github.com/user-attachments/assets/045549d2-763b-48fd-a07a-2cb8ce3c7f2a" />
+
+| Wires straight across. |
+|---|
+
 And then if we tidy them up a bit, it might look like:
 
-image-20250904-023950.png
-With Wires Twisted so as Not to Cover Up the Display.
+<img width="1280" alt="4f359821-6937-4736-8b7c-315d5e2a34ab" src="https://github.com/user-attachments/assets/b9221c8f-45a4-411b-83d7-286bcd81bff0" />
+
+| With Wires Twisted so as Not to Cover Up the Display. |
+|---|
+
 Now, what have we got left.  3 more pins.  The RS, RW and E pins. These are additional control signals needed to control the display.  Where will we interface these pins?
 
 Luckily, we have the Port A of the W65C22 that we haven’t used yet.  Let’s use the last few bits of the A port.  Let’s hook up:
+* E → Port A7
+* RW → Port A6
+* RS → Port A5
 
-E → Port A7
-
-RW → Port A6
-
-RS → Port A5
-
- (we’ll skip the photo as it just 3 more of what we had before)
+(we’ll skip the photo as it just 3 more of what we had before)
 
  
 
