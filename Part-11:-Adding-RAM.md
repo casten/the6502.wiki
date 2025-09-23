@@ -188,6 +188,11 @@ If we look at the datasheet for the LCD Controller, the first instruction in Tab
 
 If you compile and reprogram the ROM, when you hit the reset button, the screen will clear at the beginning.
 
+Here it is:  
+![helloworld](https://github.com/user-attachments/assets/784c2556-b38c-4b3e-b8c4-49221dd8a53e)
+
+
+
 # Follow Up Questions 
 
 1. Looking at our final memory map, we’ve got some big chunks of the address space unused.
