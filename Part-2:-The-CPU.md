@@ -95,14 +95,18 @@ For the course we'll use a custom webpage that will communicate with the Arduino
 1. Download and install [Arduino Studio from here](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/).
 2. Connect your Arduino Mega to your computer.
 3. Check that you can see the Arduino Mega show up in the Board Selection chooser as seen below.
-<img width="367" height="187" alt="image" src="https://github.com/user-attachments/assets/1d393c08-7407-4b73-9e51-d83deafdd98c" />
-4. Create a new project and paste in the code from here: [https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.ino](https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.ino)
+
+<img width="367" height="187" alt="image" src="https://github.com/user-attachments/assets/1d393c08-7407-4b73-9e51-d83deafdd98c" />  
+
+4. Create a new project and paste in the code from here: 
+[webdebugger.ino](https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.ino)
+
 5. Upload that to the Arduino Mega.
 
 ## Run the Web Debugger
-1.  Go to [https://the6502.com/web_debugger.html](https://the6502.com/web_debugger.html) and click "Connect Serial"
+1.  Go to [https://the6502.com/web_debugger.html](https://the6502.com/web_debugger.html) and click "Connect Serial".  You should see:  
 
-<img width="219" height="104" alt="image" src="https://github.com/user-attachments/assets/af70f23f-3636-4432-86ee-83e2c5bbbbf1" />
+<img width="615" height="511" alt="Screenshot 2025-09-23 102905" src="https://github.com/user-attachments/assets/30a2cb3a-7c53-49b5-8393-7c635e4c7b3a" />
 
 2.  Connect to your device.
 3.  Click the "Start Clock" button.
