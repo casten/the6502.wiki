@@ -9,9 +9,9 @@ After you download and install, plug in the Arduino to your computer with the US
 
 Choose “Arduino Mega or Mega…”.  The COM port # may vary.
 
-Down the file from following link, open it and then paste it into the “sketch”.
-https://the6502.com/arduino/webdebugger.ino
-You can get a copy/paste-able version here: https://github.com/casten/the6502/blob/main/browser/webdebugger.ino
+Download the file from following link, open it and then paste it into the “sketch”.
+[webdebugger.ino](https://raw.githubusercontent.com/casten/the6502/refs/heads/main/debuggers/browser/webdebugger.ino?token=GHSAT0AAAAAADLE3A22MVAX26FZ5MDEWPDQ2GS4XKA)  
+You can get a copy/paste-able version here: [webdebugger.ino](https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.ino)
 
 In the Arduino IDE, click the “Upload” button in the upper left corner.
 
@@ -22,14 +22,14 @@ This will update the Arduino with that code.  After a few seconds, if you look i
     Sketch uses 19430 bytes (7%) of program storage space. Maximum is 253952 bytes.
     Global variables use 1210 bytes (14%) of dynamic memory, leaving 6982 bytes for local variables. Maximum is 8192 bytes.
 
-Next, open a browser at the following website: [https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.html](https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.html)
-You should see:
+Next, open a browser at the following website: [https://the6502.com/web/webdebugger.html](https://the6502.com/web/webdebugger.html)
+You should see something like:
 
-<img width="666" height="255" alt="image" src="https://github.com/user-attachments/assets/931ce594-4932-485f-b6fd-c29a1cae889f" />
+<img width="380" height="211" alt="image" src="https://github.com/user-attachments/assets/5652aa6a-3264-49b3-b9f9-8b0ff225836d" />
 
 Click the "Connect Serial" button.  You should see a connection dialog that allows you to select and connection to the Arduino board:
 
-<img width="669" height="522" alt="image" src="https://github.com/user-attachments/assets/e4934e33-2d71-4f1f-9bd5-aad1321889a4" />
+<img width="615" height="511" alt="image" src="https://github.com/user-attachments/assets/829d1449-2fd7-408b-9b5a-1b972e43f63d" />
 
 After you connect, if you click the "Pulse Clock" button on the far right, you should see some lights on the Arduino blink.
 
