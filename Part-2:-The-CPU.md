@@ -96,7 +96,7 @@ For the course we'll use a custom webpage that will communicate with the Arduino
 2. Connect your Arduino Mega to your computer.
 3. Check that you can see the Arduino Mega show up in the Board Selection chooser as seen below.
 <img width="367" height="187" alt="image" src="https://github.com/user-attachments/assets/1d393c08-7407-4b73-9e51-d83deafdd98c" />
-4. Create a new project and paste in the code from here: [https://the6502.com/web_debugger.ino](https://the6502.com/web_debugger.ino)
+4. Create a new project and paste in the code from here: [https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.ino](https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.ino)
 5. Upload that to the Arduino Mega.
 
 ## Run the Web Debugger
