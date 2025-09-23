@@ -10,8 +10,8 @@ After you download and install, plug in the Arduino to your computer with the US
 Choose “Arduino Mega or Mega…”.  The COM port # may vary.
 
 Down the file from following link, open it and then paste it into the “sketch”.
-https://the6502.com/arduino/web_debugger.ino
-You can get a copy/paste-able version here: https://github.com/casten/6502-Debugger/blob/main/browser/web_debugger.ino
+https://the6502.com/arduino/webdebugger.ino
+You can get a copy/paste-able version here: https://github.com/casten/the6502/blob/main/browser/webdebugger.ino
 
 In the Arduino IDE, click the “Upload” button in the upper left corner.
 
@@ -22,7 +22,7 @@ This will update the Arduino with that code.  After a few seconds, if you look i
     Sketch uses 19430 bytes (7%) of program storage space. Maximum is 253952 bytes.
     Global variables use 1210 bytes (14%) of dynamic memory, leaving 6982 bytes for local variables. Maximum is 8192 bytes.
 
-Next, open a browser at the following website: [https://the6502.com/web/webdebugger.html](https://the6502.com/web/webdebugger.html)
+Next, open a browser at the following website: [https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.html](https://github.com/casten/the6502/blob/main/debuggers/browser/webdebugger.html)
 You should see:
 
 <img width="666" height="255" alt="image" src="https://github.com/user-attachments/assets/931ce594-4932-485f-b6fd-c29a1cae889f" />
