@@ -435,6 +435,7 @@ If everything goes well, after around 118 cycles(!) you should see the H display
 If you got this working, great job!  With the “H” written, writing the rest just requires repeating what we did for the rest of the letters in the phrase “Hello World!”.
 
 <img width="1280" alt="7a1e4107-6593-417d-884e-3918cd371aa6" src="https://github.com/user-attachments/assets/1d191375-53e4-432f-9b46-5832c0a6e592" />  
+
 | Victory!  Hello World! |
 |---|
  
