@@ -195,19 +195,20 @@ Here it is:
 
 # Follow Up Questions 
 
-1. Looking at our final memory map, we’ve got some big chunks of the address space unused.
-   a. How could we shrink those spaces given the techniques we have been using?
-   b. For what our computer is capable of now, how useful would that extra memory be?
+1. Looking at our final memory map, we’ve got some big chunks of the address space unused.  
+   a. How could we shrink those spaces given the techniques we have been using?  
+   b. For what our computer is capable of now, how useful would that extra memory be?  
 
-2. Recall the Stack memory range is 0x0100 through 0x01ff.  How many bytes is this?
-   a. Each time we call JSR, the return address is pushed on the stack.  How many times can we call a subroutine safely?  Why?
-   b. Could we have a subroutine call itself?  
-     i. If so, could we do it safely?
-     ii.  Could we write a program that was aware of the remaining stack and determine if it was safe to make a subroutine call?
+2. Recall the Stack memory range is 0x0100 through 0x01ff.  How many bytes is this?  
+   1. Each time we call JSR, the return address is pushed on the stack.  How many times can we call a subroutine safely?  Why?  
+   1. Could we have a subroutine call itself?  
+      1. If so, could we do it safely?  
+      1. Could we write a program that was aware of the remaining stack and determine if it was safe to make a subroutine call?  
+
 3. The kit comes with a 1Mhz oscillator.  That’s one million cycles per second!  
-  a. Does the current program work properly at that clock speed?
-  b. What factors might contribute to instability of our system at this speed?
+  a. Does the current program work properly at that clock speed?  
+  b. What factors might contribute to instability of our system at this speed?  
 
 4. Rather than spanning the busses from component to component in a daisy-chain manner, what might another wiring strategy be?  
-  a. Is there enough room to pull that off with just two boards?
-  b. Would any additional resources be needed?
+  a. Is there enough room to pull that off with just two boards?  
+  b. Would any additional resources be needed?  
