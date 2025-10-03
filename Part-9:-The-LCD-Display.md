@@ -31,7 +31,7 @@ Be sure that you have a little extra slack in the wires so we can move them arou
 
 Straight across it should look like:
 
-<img width="1280" height="788" alt="8a153d4c-2bdb-43ef-ae77-12b7255c7625" src="https://github.com/user-attachments/assets/045549d2-763b-48fd-a07a-2cb8ce3c7f2a" />
+<img width="1280" alt="8a153d4c-2bdb-43ef-ae77-12b7255c7625" src="https://github.com/user-attachments/assets/045549d2-763b-48fd-a07a-2cb8ce3c7f2a" />
 
 | Wires straight across. |
 |---|
