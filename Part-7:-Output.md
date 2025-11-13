@@ -39,11 +39,14 @@ Let’s have a look at how we’ll hook it up.
 
 # Wiring up the W65C22 
 First, we’ll hook up the clock, read/write signal and the data bus.
+
 <img width="392" alt="image" src="https://github.com/user-attachments/assets/d94297df-68d1-47b6-8a48-1ab86d772c78" />
 
-Now, to wire up the address, we want the W65C22 to be enabled and working when the address is 0x6000 up to a range.  0x6000 in binary is: 0110000000000000
+Now, to wire up the address, we want the W65C22 to be enabled and working when the address is 0x6000 up to a range.  
+0x6000 in binary is: 0110000000000000
 
 Looking at 0x6000 encoded as bits on the lines, it looks like:
+
 <img width="594" alt="image" src="https://github.com/user-attachments/assets/6931a6a7-2077-4df3-9bf9-c9f40bcfcf98" />
 
 | Bits of 0x6000 on the Address Line |
@@ -54,6 +57,7 @@ We’ll want to enable the W65C22 when bit 15 is low, but 14 and 13 are high.  A
 <img width="654" alt="image" src="https://github.com/user-attachments/assets/e1709813-adf0-415c-bbb7-67c23efc1093" />
 
 If we use this logic, our new memory map from the CPU’s perspective is:
+
 <img width="429" alt="image" src="https://github.com/user-attachments/assets/216d220b-83fc-4e0e-92fc-0e75b1b424c6" />
 
 | Adding the W65C22 to the Address Space |
@@ -69,10 +73,10 @@ Section 3 of the W65C22 data sheets says both CS1 and CS2B must be set to 1 and 
 Since Address 13 should be 1 and so should CS1, we can wire these together directly.
 
 For 14 and 15, we can use a couple NAND gates in series.
-<img width="759" alt="image" src="https://github.com/user-attachments/assets/e0c1e848-344f-4e8a-92ea-976869b01128" />
 
-| New Address Decode Logic |
+| <img width="759" alt="image" src="https://github.com/user-attachments/assets/e0c1e848-344f-4e8a-92ea-976869b01128" /> |
 |---|
+| New Address Decode Logic |
 
 And lucky for us, we already have the first “A” NAND with address bit 15 tied to both inputs of a NAND gate that we used for enabling the AT28C256.  So we can reuse that and run a wire from that output to one more NAND gate in the 74HC00 Quad NAND.
 
@@ -87,6 +91,7 @@ Let's drop the W65C22 on the bread board and hook up the clock, data, read/write
 
 The connections include:
 
+**For WC65C22**
 | WC65C22 Pin, # | Destination + Pin |  Details |
 |---|---|---|
 | VDD, #20 | +5 V Rail | Red wire, lower right on the WC65C22|
@@ -95,6 +100,7 @@ The connections include:
 | CS2B, #23 (Chip Select 2 Bar) | 74HC00 pin 2Y, #6 (NAND output) | CS2 hooked up to address decoder logic |  
 | CS1, #24 | 65C02 Addr 13 | |
 
+**For 74HC00**
 | 74HC00  Pin, # | Destination + Pin |  Details |
 |---|---|---|
 | 2A, #4 | C6502 A14 #24 | Addr 14 in |
@@ -108,8 +114,6 @@ The power, ground, and CE and reset lines should look something like:
 | ![PXL_20251113_221703651](https://github.com/user-attachments/assets/c05af91a-c12c-410f-9ea1-be18d18c00fb)|
 |---|
 | VSS/ground, VDD (+5V), CE and Reset Lines Hooked Up   |
-
-Now we can hook up the data, clock, reset and read/write lines.
 
 The reset is a bit of a special case in that we’ll wire it to the bottom of the reset switch.  When we use the switch, it will trigger both the 6502 as well as the W65C22.
 
@@ -125,6 +129,7 @@ The yellow wire continues down and connect to pin 34 (RESB) of the W65C22.
 Finally, there are a few other pins that need to be used to communicate with and configure how the W65C22 behaves.  These are the RS0-RS3 or Register Select pins.  We need to be able set the logical values of these inputs.  Since we are only using A13, A14 and A15 to enable the W65C22, we can use some of those other unused address lines for signaling the Register Select pins.  If we hook up the A0-A3 address lines, we can just set values in the Address from the CPU to set those values that we need.  So, if we want to set R0 and R1 as ones, and then R2 and R3 as zeros, we’d set those low bits of the address to those values.  That would look like 0011 in binary.  With the 0x6000 bit set to enable the W65C22, since 0011 in binary is 0x3 in hex, we’d get an address of 0x60003.
 
 Hooking up those lines and the other data lines between the two chips should be like this:
+
 <img width="998" alt="image" src="https://github.com/user-attachments/assets/13b6d46f-1a00-44ed-bef0-a8a2891cccd6" />
 
 And of course the other connects to other parts of the board need to be done as well.  The total list of new connections we should have are:
@@ -160,6 +165,7 @@ And of course the other connects to other parts of the board need to be done as 
 |If you had the debugger hooked up, you’ll run out of room for the address lines monitoring when you connect the W65C22 to the address lines 0-3.  Not having enough rows to plug everything in to common busses will be a recurring problem.  In this case, to save having to remake wires for connections between A0-A3 → RS0-RS3, make these wires long enough to reach the far right side of the board.  The ones shown in the photo below work for Part 7, but may need to be moved in later lessons. |
 
 Once that is all hooked up, it should look something like this:
+
 <img width="1024" alt="image" src="https://github.com/user-attachments/assets/49b0f473-e44f-4a97-b3b5-1221224e6e26" />
 
 
