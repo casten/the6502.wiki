@@ -1,6 +1,6 @@
 # the6502 Workshop Lesson Plan
 
-The Build an 8-bit Computer Workshop is a crash course in low level computer design and programming.  
+the6502 Workshop is a crash course in low level computer construction and programming.  
 For a brief overview, see: [the following presentation](https://docs.google.com/presentation/d/1a2K_GWmT9lt4g9_UzFmta-y-0TUjwDWGLETbuWh8KCM/edit?usp=sharing)
 
 This Wiki contains the detailed steps of that workshop.
