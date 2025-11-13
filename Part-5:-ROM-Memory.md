@@ -111,7 +111,9 @@ The output of a NAND gate matches the output of the NOT when the inputs are equa
 
 We can connect the A15 line to both inputs of a NAND in the 74HC00 and get the opposite value out as seen below:
 
-| <img width="466" height="689" alt="image" src="https://github.com/user-attachments/assets/18222082-89eb-4cd9-94b4-331da002c7f1" /> |
+| 
+<img width="470" height="725" alt="6502 Workshop-NAND drawio" src="https://github.com/user-attachments/assets/7d695900-9e9e-4728-8e61-ef9e45d069cd" />
+ |
 |--- |
 | Inverting A15 with a NAND from the 74HC00, on to CE_ of 25C256 |
 
