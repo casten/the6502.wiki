@@ -83,12 +83,20 @@ Let’s have a look at our existing address decoder setup for the AT28C256:
 
 The yellow line is coming from the output of the NAND that bring in A15 both inputs of a NAND gate on the 74HC00.  Let’s run a wire from that same output to a different input of a NAND on the 74HC00 and then for the other input, run a line from A14.  The output will then go to CS2B.
 
-So let’s drop the W65C22 on the bread board and hook up the clock, data, read/write and address decoding / CE wires.
+Let's drop the W65C22 on the bread board and hook up the clock, data, read/write and address decoding / CE wires.
 
-The power, ground, and CE lines should look something like:
+The connections include:
+
+| WC65C22 Pin, # | Destination + Pin |  Details |
+|---|---|---|
+| VDD, 20 | +5 V Rail | Red wire, lower right on the WC65C22|
+| VSS, 1 |  GND | Black wire, lower left on the WC65C22 |
+| RESB, 34 | Reset Switch | Connect to right leg of reset switch (same as the 65C02) |
+| CS2B, 23 | Chip Select 2 (Bar) | 74HC00 pin 2Y (NAND output) | CS2 hooked up to address decoder logic |  
+
+The power, ground, and CE and reset lines should look something like:
 <img width="1260" alt="image" src="https://github.com/user-attachments/assets/0b468dab-2478-43cd-a1c5-2467e9ab734b" />
-
-| VSS/ground, VDD (+5V) and the CE Lines Hooked Up   |
+| VSS/ground, VDD (+5V), CE and Reset Lines Hooked Up   |
 |---|
 
 Now we can hook up the data, clock, reset and read/write lines.
