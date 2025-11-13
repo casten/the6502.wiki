@@ -92,7 +92,7 @@ The connections include:
 | VDD, 20 | +5 V Rail | Red wire, lower right on the WC65C22|
 | VSS, 1 |  GND | Black wire, lower left on the WC65C22 |
 | RESB, 34 | Reset Switch | Connect to right leg of reset switch (same as the 65C02) |
-| CS2B, 23 | Chip Select 2 (Bar) | 74HC00 pin 2Y (NAND output) | CS2 hooked up to address decoder logic |  
+| CS2B, 23 (Chip Select 2 Bar) | 74HC00 pin 2Y (NAND output) | CS2 hooked up to address decoder logic |  
 
 The power, ground, and CE and reset lines should look something like:
 <img width="1260" alt="image" src="https://github.com/user-attachments/assets/0b468dab-2478-43cd-a1c5-2467e9ab734b" />
