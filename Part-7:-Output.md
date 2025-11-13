@@ -89,15 +89,25 @@ The connections include:
 
 | WC65C22 Pin, # | Destination + Pin |  Details |
 |---|---|---|
-| VDD, 20 | +5 V Rail | Red wire, lower right on the WC65C22|
-| VSS, 1 |  GND | Black wire, lower left on the WC65C22 |
-| RESB, 34 | Reset Switch | Connect to right leg of reset switch (same as the 65C02) |
-| CS2B, 23 (Chip Select 2 Bar) | 74HC00 pin 2Y (NAND output) | CS2 hooked up to address decoder logic |  
+| VDD, #20 | +5 V Rail | Red wire, lower right on the WC65C22|
+| VSS, #1 |  GND | Black wire, lower left on the WC65C22 |
+| RESB, #34 | Reset Switch | Connect to right leg of reset switch (same as the 65C02) |
+| CS2B, #23 (Chip Select 2 Bar) | 74HC00 pin 2Y, #6 (NAND output) | CS2 hooked up to address decoder logic |  
+| CS1, #24 | 65C02 Addr 13 | |
+
+| 74HC00  Pin, # | Destination + Pin |  Details |
+|---|---|---|
+| 2A, #4 | C6502 A14 #24 | Addr 14 in |
+| 2B, #5 | 74HC00 4Y #11 | Use existing output, NOT Addr 15 |
+| 2Y, #6 | WC65C22 CS2B, #23 | This is redundant since it is noted in the previous table |
+
+Note that there may not be room near the 6502 for additional connections on the terminal strips for those pins.  You can get easy access by connecting to a terminal strip for the connected wire on the 28C256 ROM.
 
 The power, ground, and CE and reset lines should look something like:
-<img width="1260" alt="image" src="https://github.com/user-attachments/assets/0b468dab-2478-43cd-a1c5-2467e9ab734b" />
-| VSS/ground, VDD (+5V), CE and Reset Lines Hooked Up   |
+
+| ![PXL_20251113_221703651](https://github.com/user-attachments/assets/c05af91a-c12c-410f-9ea1-be18d18c00fb)|
 |---|
+| VSS/ground, VDD (+5V), CE and Reset Lines Hooked Up   |
 
 Now we can hook up the data, clock, reset and read/write lines.
 
