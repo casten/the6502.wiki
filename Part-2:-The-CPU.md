@@ -71,7 +71,13 @@ Then we’ll add a switch between the connection and ground to that same termina
 When we press the power button, the power will bypass the CPU, go be detected as low, thereby triggering a reset. 
 
 The wiring should look something like this (in the highlighted area):
+
 <img width="320" height="432" alt="The Reset Switch Added" src="https://github.com/user-attachments/assets/b37e344a-6758-48ec-83d6-58cfff053779" />
+
+| A Note About the Reset Button Construction and Placement|
+|---|
+| The reset switch shown is a 4 post version.  Your kit receive a 2 post version.  The 2 post wiggles a bit more, but are more obvious to wire up than a 4 post.  If you don't see your 4 pole the reset switch working, you may need to rotate it by 90 degrees.
+Finally, it may be useful to have the switch span the gap in the breadboard.  This will allow you to have more space above to connect more lines to share the same sub-circuit as the 6502 Reset Pin.  We'll do this in future lessons for monitoring, resetting other chips, etc. |
 
 # Clock
 
