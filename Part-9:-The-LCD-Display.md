@@ -19,7 +19,7 @@ This is an adjustable 10K Ohm resistor with 3 legs.
 
 Here is a diagram for wiring the potentiometer up:
 
-<img width="1210"alt="potentiometer drawio (1)" src="https://github.com/user-attachments/assets/de54adea-647d-485c-8a93-74e5dcac8bcb" />
+<img width="1210" alt="potentiometer" src="https://github.com/user-attachments/assets/de54adea-647d-485c-8a93-74e5dcac8bcb" />
 
 And here is an example photo:
 
