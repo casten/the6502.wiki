@@ -11,7 +11,9 @@ The next lines are:
 
 <img width="125" alt="726036bf-2ebd-42c9-99a2-acb779e7a692" src="https://github.com/user-attachments/assets/917fa261-1790-4735-ba3a-73624d6bd87d" />
 
-   * We’ll hook the inner pin to ground and one of the ours ones to V0.
+### Hooking up the potentiometer to V0
+* We’ll hook the inner pin to the terminal strip with ground on one of the outside legs.  Here we face the knob away from the LCD, so that means we'll use the right-most leg when it is facing that direction.
+* On the inner pin, well run a wire from there to the V0 pin.
 
 * The next 8 lines are the data lines which we will be hooking up to port B of the W65C22.
 * The last two are for the backlight.
