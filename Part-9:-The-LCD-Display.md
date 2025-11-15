@@ -23,7 +23,6 @@ We can power up the system to see if it lights up.  We can also tune the LCD con
 Powered on, it should look like:
 
 <img width="1280" alt="a752ddc8-3e3e-403d-a951-8e941455e277" src="https://github.com/user-attachments/assets/b083810a-611a-49d2-8de2-053c9c58581f" />
-omething like:
 
 Now let’s hook up the data lines between W65C22 Port B (pins 10-17) and D0-D7 on the display.  
 
