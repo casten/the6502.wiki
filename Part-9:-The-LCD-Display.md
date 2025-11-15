@@ -6,8 +6,10 @@ Here we are:
 
 <img width="1280" alt="6ef06c18-042c-4e2c-b473-67ac6a285c9a" src="https://github.com/user-attachments/assets/a31cdf0d-3bb2-4d66-96ee-6bc7ac72bcc1" />
 
-The next lines are:
-* V0 - This adjusts the contrast of the display.  We’ll use a potentiometer.  This is an adjustable 10K Ohm resistor with 3 legs.  
+The next line is:
+* V0 - This adjusts the contrast of the display.  We’ll use a potentiometer.  
+
+This is an adjustable 10K Ohm resistor with 3 legs.  
 
 <img width="125" alt="726036bf-2ebd-42c9-99a2-acb779e7a692" src="https://github.com/user-attachments/assets/917fa261-1790-4735-ba3a-73624d6bd87d" />
 
@@ -15,7 +17,15 @@ The next lines are:
 * We’ll hook the inner pin to the terminal strip with ground on one of the outside legs.  Here we face the knob away from the LCD, so that means we'll use the right-most leg when it is facing that direction.
 * On the inner pin, well run a wire from there to the V0 pin.
 
-* The next 8 lines are the data lines which we will be hooking up to port B of the W65C22.
+Here is a diagram for wiring the potentiometer up:
+
+<img width="1210" height="526" alt="potentiometer drawio (1)" src="https://github.com/user-attachments/assets/de54adea-647d-485c-8a93-74e5dcac8bcb" />
+
+And here is an example photo:
+
+![PXL_20251115_223124406](https://github.com/user-attachments/assets/70d6da9e-7fe5-44d8-8e5f-1695a4d0bf70)
+
+
 * The last two are for the backlight.
    * A - This is the anode, so we’ll hook that up to +5V.
    * K - This is the cathode.  That goes to ground.
