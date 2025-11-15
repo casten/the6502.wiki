@@ -14,10 +14,10 @@ This is an adjustable 10K Ohm resistor with 3 legs.
 <img alt="726036bf-2ebd-42c9-99a2-acb779e7a692" src="https://github.com/user-attachments/assets/917fa261-1790-4735-ba3a-73624d6bd87d" />
 
 ### Hooking up the potentiometer to V0
-* We’ll hook the inner pin to the terminal strip with ground on one of the outside legs.  Here we face the knob away from the LCD, so that means we'll use the right-most leg when it is facing that direction.
-* On the inner pin, well run a wire from there to the V0 pin.
+* We’ll hook the outer pin to the terminal strip with ground on one of the outside legs.  Here we face the knob away from the LCD, so that means we'll use the right-most leg when it is facing that direction.
+* On the inner/middle pin, well run a wire from there to the V0 pin on the LCD module.
 
-Here is a diagram for wiring the potentiometer up:
+Here is a diagram for wiring the potentiometer up to the LCD module:
 
 <img width="1210" alt="potentiometer" src="https://github.com/user-attachments/assets/de54adea-647d-485c-8a93-74e5dcac8bcb" />
 
