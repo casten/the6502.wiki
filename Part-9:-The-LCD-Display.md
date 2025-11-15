@@ -11,7 +11,7 @@ The next line is:
 
 This is an adjustable 10K Ohm resistor with 3 legs.  
 
-<img width="125" alt="726036bf-2ebd-42c9-99a2-acb779e7a692" src="https://github.com/user-attachments/assets/917fa261-1790-4735-ba3a-73624d6bd87d" />
+<img alt="726036bf-2ebd-42c9-99a2-acb779e7a692" src="https://github.com/user-attachments/assets/917fa261-1790-4735-ba3a-73624d6bd87d" />
 
 ### Hooking up the potentiometer to V0
 * We’ll hook the inner pin to the terminal strip with ground on one of the outside legs.  Here we face the knob away from the LCD, so that means we'll use the right-most leg when it is facing that direction.
