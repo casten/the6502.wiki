@@ -41,6 +41,10 @@ Powered on, it should look like:
 
 Now let’s hook up the data lines between W65C22 Port B (pins 10-17) and D0-D7 on the display.  
 
+Here is a diagram of how these connect:
+
+<img width="1571" alt="LCD - WDC65C22 Port B Data Lines" src="https://github.com/user-attachments/assets/9ffbba99-e360-4a68-b539-fe28980b7f11" />
+
 Be sure that you have a little extra slack in the wires so we can move them around a bit.
 
 Straight across it should look like:
