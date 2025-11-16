@@ -457,7 +457,7 @@ If you got this working, great job!  With the “H” written, writing the rest 
 | Victory!  Hello World! |
  
 We’ll not write it out, but you can find a [copy of the program here](https://github.com/casten/the6502/blob/main/code/asm/hello-world.s).
-Here is an assembled version: [assembled version](https://github.com/casten/the6502/blob/main/code/asm/hello-world.s.out).
+Here is an assembled version: [assembled version](https://github.com/casten/the6502/raw/refs/heads/main/code/asm/hello-world.s.out).
 
 If you had problems with getting the “H” to show up, you can [some debugging tips here]().
 
