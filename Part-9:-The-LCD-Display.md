@@ -19,7 +19,8 @@ This is an adjustable 10K Ohm resistor with 3 legs.
 
 Here is a diagram for wiring the potentiometer up to the LCD module:
 
-<img width="1210" alt="potentiometer" src="https://github.com/user-attachments/assets/de54adea-647d-485c-8a93-74e5dcac8bcb" />
+<img width="1255" alt="6502 Workshop-LCD Potentiometer drawio" src="https://github.com/user-attachments/assets/baf303fe-cf43-42d0-930b-9e4c7582a373" />
+
 
 And here is an example photo:
 
