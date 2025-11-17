@@ -254,9 +254,9 @@ In the output above we notice
 
 However, when reading the buses, the wrong value comes back.  We were hoping for 0x800e, but got 0x8d and 0x8d which mean 0x8d8d.  And the reason is:  there is nothing listen to the address 0x01fd.  Recall our address map from Part 7:
 
-<img width="429" alt="06c4b434-876c-475c-8827-64a858e7993a" src="https://github.com/user-attachments/assets/247c86d8-5d3e-46e7-90a1-58b130008a99" />
-| The Address Map… So Far! |
+|<img width="429" alt="06c4b434-876c-475c-8827-64a858e7993a" src="https://github.com/user-attachments/assets/247c86d8-5d3e-46e7-90a1-58b130008a99" /> |
 |---|
+| The Address Map… So Far! |
  
 0x01fd is unused.  Nothing is listening to that.  We have nothing listening to the bus, decoding and listening for requests on any address below 0x8000.
 
