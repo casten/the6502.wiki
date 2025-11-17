@@ -22,6 +22,7 @@ If we provide the CPU with instructions in the form it understand, it will follo
 In order to start hooking it up, we need to look at the data sheet and start reviewing the various pins.
 
 Taking a look at page 13 of the 65C02 data sheet, we see the following diagram corresponding to our CPU packed up in a 40 pin Dual Inline Package.
+
 <img width="355" height="368" alt="3badcd57-bab8-4f20-a4f3-f7c874fe3106" src="https://github.com/user-attachments/assets/6a136c8b-623b-4c86-a034-226216bbee3a" />
 
 We’ll start with Power and Ground.
