@@ -169,3 +169,5 @@ Ok.  It is doing some weird blinking.  What does it mean?
 To answer that, we need to learn how to use the Arduino to monitor more signals of the system.
 
 This will allow us to dig deeper and see what is actually going on.
+
+[Part 3 - Intro to Debugging](https://github.com/casten/the6502/wiki/Part-3%3A-Intro-to-Debugging)
