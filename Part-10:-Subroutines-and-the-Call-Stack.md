@@ -267,7 +267,7 @@ We need to do like we did for the ROM and the Versatile Interface Adapter.  But 
 
 In Part 11, we’ll hook up a RAM device in way like before with address decoding to let us fully support subroutines and arbitrary memory reading and writing.
 
-[Part 11 - Adding RAM](https://github.com/casten/the6502/wiki/Part-11%3A-Adding-RAM)
+[Part 11: Adding RAM](https://github.com/casten/the6502/wiki/Part-11%3A-Adding-RAM)
 
 ## Additional Questions
 The outputs from the debugger above are very information dense.  Looking at Listing 10.1:
