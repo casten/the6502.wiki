@@ -189,6 +189,8 @@ If you compile and reprogram the ROM, when you hit the reset button, the screen 
 Here it is:  
 ![helloworld](https://github.com/user-attachments/assets/784c2556-b38c-4b3e-b8c4-49221dd8a53e)
 
+We've made it to the end of the workshop!  We'll wrap everything up in the last section.
+[Part 12: Conclusion](https://github.com/casten/the6502/wiki/Part-12%3A-Conclusion)
 
 
 # Follow Up Questions 
