@@ -186,3 +186,5 @@ It should look something like:
 Now the question remains… how do we program the ROM?
 
 We’ll tackle that in the next lesson.
+
+[Part 6 - Code and ROM](https://github.com/casten/the6502/wiki/Part-6%3A-Code-and-ROM)
