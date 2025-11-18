@@ -154,6 +154,8 @@ And of course the other connects to other parts of the board need to be done as 
   * D7 (26) → D0 (26)
 * Address Line
   * CS1 (24) → A13 (23)
+* Clock Line
+  * PHI2 (15) → PHI2 (37) 
 
 ### W65C22 to 74HC00
 
