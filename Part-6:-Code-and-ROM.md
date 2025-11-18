@@ -181,3 +181,5 @@ Since we requested the CPU to write the value in the accumulator to memory, it d
 But what was the result?  Well, as you may recall, the only thing we have mapped to the bus is the EEPROM which is only mapped to and listening for requests with the highest bit, A15 high. 0x6000 doesn’t have that bit set, so nothing happens.  Nothing is listening to the bus when that bit is low.  So for now, nothing happens.
 
 But we’ve got all that unmapped address space below 0x8000 available to be used.  So let’s use it to do something.  In the next lesson we’ll hook up something to listen to a part of that address space.
+
+[Part 7: Output](https://github.com/casten/the6502/wiki/Part-7%3A-Output)
