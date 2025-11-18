@@ -235,6 +235,8 @@ There are special instructions and uses for this.  But in this case, it just act
 
 Now that we are learning how to use 6502 assembly language and the assembler to generate the machine code and binary, we’ll be able to start writing more complex programs.  The next thing we’ll work on is integrating the LCD display so we can show more information than just LED patterns.
 
+[Part 9: The LCD Display](https://github.com/casten/the6502/wiki/Part-9%3A-The-LCD-Display)
+
 # Additional Exercises and Questions
 
 1.  How useful do you find the comments to be?  Do you need more than in the examples?  Maybe you prefer less?  How might the comments make your code more readable to other people?  How about you in 9-12 months?
