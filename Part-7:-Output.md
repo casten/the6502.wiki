@@ -163,6 +163,11 @@ And of course the other connects to other parts of the board need to be done as 
 * CS2B (23) → 2Y (6)
   * Don’t forget to wire the 74HC00 to the itself and also the 65C02 as described in Section 2
 
+Here is a fuller schematic of the connection so far for the W65C22:
+
+<img width="2536" alt="65C02-65C22 Fuller drawio" src="https://github.com/user-attachments/assets/1ab350d8-179f-4950-af74-23a581186459" />
+
+
 | ℹ️ A Note About the Debugger and Wire Lengths |
 |---|
 |If you had the debugger hooked up, you’ll run out of room for the address lines monitoring when you connect the W65C22 to the address lines 0-3.  Not having enough rows to plug everything in to common busses will be a recurring problem.  In this case, to save having to remake wires for connections between A0-A3 → RS0-RS3, make these wires long enough to reach the far right side of the board.  The ones shown in the photo below work for Part 7, but may need to be moved in later lessons. |
