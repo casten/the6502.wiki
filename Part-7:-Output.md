@@ -146,13 +146,13 @@ And of course the other connects to other parts of the board need to be done as 
   * RWB (22) → RWB (34)
 * Data Lines
   * D0 (33) → D0 (33)
-  * D1 (32) → D0 (32)
-  * D2 (31) → D0 (31)
-  * D3 (30) → D0 (30)
-  * D4 (29) → D0 (29)
-  * D5 (28) → D0 (28)
-  * D6 (27) → D0 (27)
-  * D7 (26) → D0 (26)
+  * D1 (32) → D1 (32)
+  * D2 (31) → D2 (31)
+  * D3 (30) → D3 (30)
+  * D4 (29) → D4 (29)
+  * D5 (28) → D5 (28)
+  * D6 (27) → D6 (27)
+  * D7 (26) → D7 (26)
 * Address Line
   * CS1 (24) → A13 (23)
 * Clock Line
