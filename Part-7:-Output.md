@@ -293,6 +293,10 @@ https://github.com/user-attachments/assets/8d7461ef-f592-4acd-95e5-1180a836fcba
 
 If something looks funky and the pattern doesn’t alternate, check your wiring.  I had to!
 
+After you get that working you may wonder how in the world we can write any more interesting programs when we have to manage all these predefined machine codes, offsets and so forth.  There are many tools for generating machine code, but the simplest tools commonly used are called assemblers.  In the next section you'll learn how we can write more readable and manageable programs.
+
+[Section 8: Assembly Language](https://github.com/casten/the6502/wiki/Part-8%3A-Assembly-Language)
+
 If you want to do some debugging and learn another 6502 instruction, ROR, here is an optional exercise:  [Walking LED Example](https://github.com/casten/6502-Debugger/wiki/Walking-LED-Example)
 
 ## Follow Up Questions
@@ -302,3 +306,4 @@ If you want to do some debugging and learn another 6502 instruction, ROR, here i
 2.  Are your wires more or less messy than the photos in the lesson?
   a.  Does this matter to you?
   b.  Have you had any problems with loose/buggy connections so far?  If so, what solutions might be helpful to reduce the clutter/routing but still allow for a line-by-line understanding of all of the components? 
+
