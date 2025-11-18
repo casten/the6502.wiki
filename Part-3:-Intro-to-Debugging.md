@@ -83,3 +83,5 @@ These 8 lines communicate the data to systems outside the chip.
 ## And then???
 After we do so, we can run the clock and… well… what then?  
 We'll learn how to see what is going on in detail next lesson.
+
+[Part 4: What's Happening](https://github.com/casten/the6502/wiki/Part-4%3A-What%27s-Happening)
