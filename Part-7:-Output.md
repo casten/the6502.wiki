@@ -104,7 +104,7 @@ The connections include:
 | 74HC00  Pin, # | Destination + Pin |  Details |
 |---|---|---|
 | 2A, #4 | C6502 A14 #24 | Addr 14 in |
-| 2B, #5 | 74HC00 4Y #11 | Use existing output, NOT Addr 15 |
+| 2B, #5 | 74HC00 4Y #11 | Use existing output, NOT of Addr 15 |
 | 2Y, #6 | WC65C22 CS2B, #23 | This is redundant since it is noted in the previous table |
 
 Note that there may not be room near the 6502 for additional connections on the terminal strips for those pins.  You can get easy access by connecting to a terminal strip for the connected wire on the 28C256 ROM.
