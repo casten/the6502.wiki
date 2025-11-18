@@ -8,11 +8,11 @@ Stores 262,144 bit or 32KB of memory.
 
 We’re using a 28 pin PDIP (Plastic Dual Inline Pin) package.
 
-We’ll refer to it as 6C62256 from here on out.  The pin configuration is as follows:  
-<img width="264" alt="0b83584c-f77b-451d-a405-432b9b217ee5" src="https://github.com/user-attachments/assets/57bb0bec-0aa6-40bd-9d9b-b5e41436f6be" />
+We’ll refer to it as 6C62256 from here on out.  The pin configuration is as follows:
 
-| AS6C62256 RAM Pin Out |
+| <img width="264" alt="0b83584c-f77b-451d-a405-432b9b217ee5" src="https://github.com/user-attachments/assets/57bb0bec-0aa6-40bd-9d9b-b5e41436f6be" /> |
 |---|
+| AS6C62256 RAM Pin Out |
 
 | Pin Name | Pin # | Description |
 |---|---|---|
@@ -39,10 +39,9 @@ and now
 
 To fit them all side by side, our breadboard would need to support +2, or 7+ rows.  The standard is 5, and there exist 6 row versions, but they are uncommon.  K&H Manufacturing makes them, but you have to inquire about price!
 
-<img width="964" alt="89600922-ace2-4d2d-b22b-81d3b3ec4e78" src="https://github.com/user-attachments/assets/188a2a9b-48b5-4f9a-87c4-84a8d6830499" />
-| A Rare 6-Row Breadboard
-from https://www.kandh.com.tw/ad-series-ad-series.html |
+| <img width="964" alt="89600922-ace2-4d2d-b22b-81d3b3ec4e78" src="https://github.com/user-attachments/assets/188a2a9b-48b5-4f9a-87c4-84a8d6830499" /> |
 |---|
+| A Rare 6-Row Breadboard from https://www.kandh.com.tw/ad-series-ad-series.html |
 
 Ones with 7 or more rows may have never been manufactured.
 
@@ -52,10 +51,9 @@ So the way we have been dealing with this is by daisy chaining across the termin
 
 So far it should look something like:
 
-<img width="1024" alt="image" src="https://github.com/user-attachments/assets/7c00f5b7-bfeb-4542-90d1-a41688c763a1" />
-
-| Address and Data between ROM and RAM. |
+| <img width="1024" alt="image" src="https://github.com/user-attachments/assets/7c00f5b7-bfeb-4542-90d1-a41688c763a1" /> |
 |---|
+| Address and Data between ROM and RAM. |
 
 # WE#, CE#, OE# and
 
