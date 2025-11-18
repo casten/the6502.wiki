@@ -130,7 +130,8 @@ Finally, there are a few other pins that need to be used to communicate with and
 
 Hooking up those lines and the other data lines between the two chips should be like this:
 
-<img width="998" alt="image" src="https://github.com/user-attachments/assets/13b6d46f-1a00-44ed-bef0-a8a2891cccd6" />
+<img width="1927" alt="65C02-65C22" src="https://github.com/user-attachments/assets/80bf1685-2a6f-4574-8eeb-34585f8a97b3" />
+
 
 And of course the other connects to other parts of the board need to be done as well.  The total list of new connections we should have are:
 
