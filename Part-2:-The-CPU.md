@@ -36,7 +36,8 @@ So we’ll hook those up.
 Other various pins we’ll hook up are:
 * RDY = pin 2 → power (+)
   * This tell the processor to run.
-* IRQB = pin 4 & NMIB = pin 6  → power (+)
+* IRQB = pin 4 → power (+) 
+* NMIB = pin 6 → power (+)
   * These area for triggering interrupts and we’ll not be using those for this lesson.
   * Connecting to power means there is no interrupt.
 * BE = pin 36 → power (+)
