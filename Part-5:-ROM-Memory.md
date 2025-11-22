@@ -5,10 +5,13 @@ The read-only memory (ROM) we’ll use is the [Atmel AT28C256 EEPROM](https://ww
 <img width="361" alt="image" src="https://github.com/user-attachments/assets/a1e058a8-2c2c-400f-93b2-4c66079b989a" />
 
 A quick glance shows:
-*  pin 14=ground, pin 28=power
+*  pin 14=ground
+*  pin 28=power
 *  pins 10-3,25,24,21,23,2,26,1 are Address 0-14 
 *  pin2 11-13, 14-19 are I/O
-*  pins 27=Write Enable, 22=Output Enable, 20=Chip Enable
+*  pins 27=Write Enable
+*  22=Output Enable
+*  20=Chip Enable
 
 Whereas the 6502 has a 16bit address space (64K total addressable), this is only 15bit, so it can address 32KB. (2^15 = 32768 or 32K)  This also means we only need to use 15 of the 6502 address lines to send data to the chip and we have one extra unused address line.
 
