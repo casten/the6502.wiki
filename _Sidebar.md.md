@@ -16,5 +16,5 @@
 * [[Display Debugging Tips]]
   * [[Show 'H' Debugger Output]]
 ## [[Part 10: Subroutines and the Call Stack]]
-## [[Part 11: Adding RAM]]
+## [[Part 11: RAM Memory]]
 ## [[Part 12: Conclusion]]
