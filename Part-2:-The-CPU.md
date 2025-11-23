@@ -45,6 +45,8 @@ Other various pins we’ll hook up are:
 * SOB = pin 38 → power (+)  
   * This is for Set Overflow.  The data sheet says it’s not recommended to use this, so we’ll set it high as well.
 
+Note: PHI2O (#39) and PHI1O (#3) are unused and should be left unconnected.
+
 A summary of these power and ground connections is as follows:
 
 |Pin # | Pin Name | + or - |
